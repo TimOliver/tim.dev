@@ -22,14 +22,14 @@ This site is now statically generated, with the generator itself being an extens
 
 ## System Requirements
 
-macOS with Xcode (Swift 6), and Python 3.11 or above.
+macOS with Xcode (Swift 6). Nothing else needs installing.
 
 ## Running Locally
 
 ```sh
-bash Scripts/setup.sh                      # once: a .venv with Pillow, plus git hooks
+bash Scripts/setup.sh                      # once: builds the site tools, installs git hooks
 bash Scripts/build.sh
-python3 Scripts/dev-server.py Build 8000
+Scripts/site serve                         # serves Build/ on port 8000
 ```
 
 The build generates the responsive images and the site, then verifies every page for broken links and markup.

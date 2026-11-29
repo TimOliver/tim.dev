@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 #
 # Undoes Scripts/setup.sh and everything a build generates, putting the clone
-# back to how it was checked out: the .venv, the Swift build, Build/, the
-# generated Includes/_* pages, the image variants and their cache,
-# Python caches and the git hooks setup.sh installed.
+# back to how it was checked out: the Swift build, Build/, the generated
+# Includes/_* pages, the image variants and their cache, and the git hooks
+# setup.sh installed (plus the .venv and Python caches a clone from before
+# the tools moved to Swift may still have).
 #
 #     bash Scripts/clean.sh            # remove them
 #     bash Scripts/clean.sh --dry-run  # just list what would go
@@ -40,8 +41,11 @@ remove() {
     fi
 }
 
-# setup.sh
+# Left over from when the tools were Python.
 remove .venv
+while IFS= read -r -d '' dir; do
+    remove "$dir"
+done < <(find Scripts -type d -name __pycache__ -print0)
 
 # Swift build and the generated site.
 remove .build
@@ -51,7 +55,7 @@ for dir in Includes/_posts Includes/_apps Includes/_code Includes/_art Includes/
     remove "$dir"
 done
 
-# build-media.py output: <stem>@<width>w variants next to their originals
+# `site media` output: <stem>@<width>w variants next to their originals
 # (only files git ignores, so a tracked image with an @ in its name is safe),
 # plus its cache. media-manifest.json stays: it's committed.
 variants=0
@@ -70,11 +74,6 @@ if [[ $variants -gt 0 ]]; then
     fi
 fi
 remove .media-cache.json
-
-# Python bytecode caches.
-while IFS= read -r -d '' dir; do
-    remove "$dir"
-done < <(find Scripts -type d -name __pycache__ -print0)
 
 # Git hooks, but only the symlinks install-hooks.sh made.
 for src in Scripts/hooks/*; do

@@ -59,13 +59,13 @@ enum ArticleContent {
         }
     }
 
-    /// The facade's placeholder, saved locally by Scripts/youtube-posters.py so
+    /// The facade's placeholder, saved locally by `Scripts/site posters` so
     /// the page never fetches YouTube's thumbnail before Play. A missing one
     /// fails the build rather than quietly falling back to YouTube's.
     private static func posterStyle(_ id: String) -> String {
         let path = "/img/posts/youtube/\(id).jpg"
         guard FileManager.default.fileExists(atPath: IgniteWebsite.packageRoot.appending(path: "Assets" + path).path) else {
-            fatalError("No local poster for YouTube video \(id). Run python3 Scripts/youtube-posters.py")
+            fatalError("No local poster for YouTube video \(id). Run Scripts/site posters")
         }
         return #" style="background-image: url('\#(path)')""#
     }

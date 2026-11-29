@@ -239,7 +239,7 @@ struct MediaEntry {
     let srcset: String
 }
 
-/// Reads `media-manifest.json` (written by Scripts/build-media.py) and emits
+/// Reads `media-manifest.json` (written by `Scripts/site media`) and emits
 /// the `<img class="lqip">` shape that Assets/js/site.js swaps on scroll: a
 /// base64 blur in `src`, the real candidates parked in `data-srcset`/`data-sizes`.
 ///
@@ -269,7 +269,7 @@ enum Media {
         // is corrupt, not merely absent, so fail rather than silently drop it.
         guard let raw = try? JSONSerialization.jsonObject(with: data)
                 as? [String: [String: Any]] else {
-            fatalError("media-manifest.json is unreadable - run Scripts/build-media.py")
+            fatalError("media-manifest.json is unreadable - run Scripts/site media")
         }
 
         let assetsRoot = root.appendingPathComponent("Assets")
@@ -282,9 +282,9 @@ enum Media {
                   let height = value["height"] as? Int,
                   let lqip = value["lqip"] as? String,
                   let srcset = value["srcset"] as? String else {
-                fatalError("media-manifest.json entry \(path) is malformed - re-run Scripts/build-media.py")
+                fatalError("media-manifest.json entry \(path) is malformed - re-run Scripts/site media")
             }
-            // The manifest only records that build-media.py once found these
+            // The manifest only records that `site media` once found these
             // files - it isn't re-verified on every build. A rename/delete of
             // the source after the manifest was written must fail the build
             // loudly, not ship a data-srcset whose URLs 404.
@@ -299,7 +299,7 @@ enum Media {
                         media-manifest.json references \(sitePath) (from entry \
                         \(path)) but Assets\(sitePath) is missing on disk. Restore \
                         the file, or remove it from front matter, then re-run \
-                        python3 Scripts/build-media.py.
+                        Scripts/site media.
                         """)
                 }
             }
@@ -340,7 +340,7 @@ enum Media {
             fatalError("""
                 Image \(path) is referenced in front matter but is not in \
                 media-manifest.json. Add the file at Assets\(path), then run \
-                python3 Scripts/build-media.py
+                Scripts/site media
                 """)
         }
 
