@@ -56,7 +56,7 @@ Includes/_code/
 Includes/_art/
 Includes/_talks/
 
-# Responsive derivatives are reproducible; build-media.py regenerates them.
+# Responsive derivatives are reproducible; `Scripts/site media` regenerates them.
 Assets/img/**/*@[0-9]*w.*
 
 # CocoaPods
@@ -111,8 +111,8 @@ __pycache__/
 
 # Private local notes for Claude Code (server, hostnames)
 /CLAUDE.local.md
-# build-media.py: which source bytes each variant was made from
+# `site media`: which source bytes each variant was made from
 /.media-cache.json
 
-# Python virtualenv (Scripts/setup.sh)
+# Python virtualenv (from before the tools moved to Swift)
 .venv/

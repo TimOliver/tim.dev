@@ -98,7 +98,7 @@ enum ArticleImages {
         let path = url.path
         if let entry = Media.manifest[path] { return entry }
         if path.hasPrefix("/img/posts/") {
-            fatalError("Missing media metadata for \(path). Run python3 Scripts/build-media.py before building.")
+            fatalError("Missing media metadata for \(path). Run Scripts/site media before building.")
         }
         return nil
     }

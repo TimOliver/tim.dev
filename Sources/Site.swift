@@ -62,7 +62,7 @@ struct IgniteWebsite {
     /// `data-lightbox` trigger (~30 KB gzipped), lite-youtube without a
     /// `<lite-youtube>`, social-embeds.css without an `.embed_social` card.
     /// Talks/Art keep their loaders section-wide: site.js swaps those pages
-    /// in place without reloading <head>. check-site.py fails any page that
+    /// in place without reloading <head>. `site check` fails any page that
     /// uses a feature without its loader, so this can't over-strip silently.
     static func stripUnusedLoaders() throws {
         let loaders: [(marker: String, tags: [String])] = [
@@ -100,7 +100,7 @@ struct IgniteWebsite {
         print("Dropped \(removed) unused loader tags from \(pages.count) article pages")
     }
 
-    /// build-media.py makes `@<width>w` variants for every source image, but
+    /// `site media` makes `@<width>w` variants for every source image, but
     /// some sources are only ever a lightbox link target (a WordPress-era
     /// thumbnail linking to its full-size original), so their variants are
     /// never requested. Delete every variant in Build/img that no built page,

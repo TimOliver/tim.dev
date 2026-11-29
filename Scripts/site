@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#
+# Runs the `site` tools (Tools/), building them optimised first if needed:
+#
+#     Scripts/site media | posters | minify | check | serve | deploy | strip | heroes
+#     Scripts/site --help
+#
+# Release, because the image encoders are pure Swift and a debug build of them
+# is many times slower. The first run compiles; later runs start at once.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+exec swift run --quiet -c release --disable-automatic-resolution --package-path "$root" site "$@"
