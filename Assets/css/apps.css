@@ -94,6 +94,15 @@
     background: var(--bg-secondary);
 }
 
+/* Where corner-shape works, a larger radius to read as the same corner as the
+   round 18px fallback: 30px, by eye. (The detail page's frame below stays
+   square-cornered; its wrapper does the rounding.) */
+@supports (corner-shape: squircle) {
+    .app-hero {
+        border-radius: 30px;
+    }
+}
+
 .collection-detail-shot .app-hero {
     border-radius: 0;
 }
