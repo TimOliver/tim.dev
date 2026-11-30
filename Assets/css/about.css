@@ -273,10 +273,16 @@ a.about-co .about-co-icon {
     }
 }
 
-/* Narrow first column variant - for "A brief history" the timeline only
-   needs about a quarter of the row; the prose gets the remaining 3/4. */
+/* Narrow first column variant - for "A brief history". The prose caps a
+   little past the site's reading measure (--text-measure + 60px, ~80
+   characters a line; 3/4 of the row ran to ~90) so the timeline doesn't sit
+   too wide, and the timeline takes the rest. */
 .about-cols--narrow {
-    grid-template-columns: 1fr 3fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--text-measure) + 60px));
+    /* Wider gutter than the shared 2em, so the timeline reads as its own
+       column beside the prose. The tablet tier's .about-cols gap (later in
+       the file) still wins below 1000px. */
+    column-gap: 4em;
 }
 
 .about-meta {
