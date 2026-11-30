@@ -42,15 +42,6 @@
     aspect-ratio: 16 / 10;
 }
 
-/* Where corner-shape works, a larger radius than the shared round 14px
-   fallback so the squircle reads as the same corner: 30px, by eye. The
-   detail page's framed shot stays square-cornered (collection.css). */
-@supports (corner-shape: squircle) {
-    .art-shot {
-        border-radius: 30px;
-    }
-}
-
 /* Duration overlay (bottom-right) on the thumbnail. The "tag" overlay was
    removed - videos no longer carry a PROFESSIONAL/KARAOKE badge. */
 .art-duration {

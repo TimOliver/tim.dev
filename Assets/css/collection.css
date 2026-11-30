@@ -465,6 +465,17 @@ body:has(.collection-detail) {
     overflow: hidden;
 }
 
+/* Where corner-shape works, a larger radius to read as the same corner as the
+   round 14px fallback: 30px, by eye. The detail pages' framed shots stay
+   square-cornered (below). */
+@supports (corner-shape: squircle) {
+    .code-shot,
+    .talks-thumb,
+    .art-shot {
+        border-radius: 30px;
+    }
+}
+
 /* A hairline drawn over the grid images' edge (same token as the app icons),
    so a white picture still separates from the white page. It's an inset
    overlay, not a border, so it adds no size and follows the squircle. Code's
