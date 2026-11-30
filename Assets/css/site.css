@@ -972,7 +972,6 @@ body > header::before {
     align-items: center;
     justify-content: center;
     border-radius: 999px;
-    corner-shape: squircle;
 }
 
 .hamburger-button svg {
@@ -1090,8 +1089,10 @@ body > header::before {
         backdrop-filter: blur(20px) saturate(180%);
         -webkit-backdrop-filter: blur(20px) saturate(180%);
         border: 1px solid var(--capsule-border);
+        /* Half the closed bar's height, so it's a pill. Round, not squircle: a
+           squircle flattens a pill's ends. */
         border-radius: 26px;
-        corner-shape: squircle;
+        corner-shape: round;
         padding: 8px 8px 8px 23px;
         gap: 12px;
         position: absolute;
