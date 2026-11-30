@@ -36,7 +36,8 @@
        container, comment dividers and footer separator all sit at one content
        width; plus the readable measure article body copy centres within. */
     --container-pad: 35px;
-    --text-measure: 740px;
+    /* ~75 characters a line of 18px SF Pro Text (740px was ~87). */
+    --text-measure: 640px;
     /* Width for post hero images (and the Twitch live card) - a touch narrower than
        the content column, and clearly wider than --text-measure so the hero reads
        as a deliberate break-out rather than a near-miss on the text edges. */
@@ -309,6 +310,28 @@ article img.hero {
     object-fit: cover;
     border-radius: 30px;
     corner-shape: squircle;
+}
+
+/* Where corner-shape works, a larger radius to read as the same corner as the
+   round 30px fallback: 45px, by eye. */
+@supports (corner-shape: squircle) {
+    article img.hero {
+        border-radius: 45px;
+    }
+}
+
+/* On desktop and tablet the hero also fits the window's height, leaving ~5
+   lines of text above the fold: 480px is the header, title block, badge row
+   and gap above the hero, plus those lines. It shrinks as a whole rather than
+   cropping harder: the width follows the height cap at the crop the 840 x 650
+   box gives today (840 / 650 = 1.2923), or the hero's own ratio
+   (--hero-ratio, set inline) when it's wider. Phones keep the plain rule. */
+@media (min-width: 720.02px) {
+    article img.hero {
+        --hero-max-height: clamp(300px, 100svh - 480px, 650px);
+        width: min(100%, var(--hero-max-height) * max(var(--hero-ratio, 1.2923), 1.2923));
+        max-height: var(--hero-max-height);
+    }
 }
 
 /* Thumbnail grid for runs of consecutive article images (grouped by
@@ -595,6 +618,26 @@ body > header::before {
 .menu-closed-bar a {
     display: inline-block;
     transition: transform 0.6s var(--hover-spring);
+}
+
+/* The compact bar always shows About and Archive; the other sections join as
+   the window widens (data-tier in header.html: Apps, Talks, Code, Art). Each
+   breakpoint is where that set clears the logo by 24px in Chrome, rounded up
+   ~10px for Safari's slightly wider SF Pro. Above 720px the full menu shows. */
+.menu-closed-bar a[data-tier] {
+    display: none;
+}
+@media (min-width: 460px) {
+    .menu-closed-bar a[data-tier="1"] { display: inline-block; }
+}
+@media (min-width: 520px) {
+    .menu-closed-bar a[data-tier="2"] { display: inline-block; }
+}
+@media (min-width: 580px) {
+    .menu-closed-bar a[data-tier="3"] { display: inline-block; }
+}
+@media (min-width: 625px) {
+    .menu-closed-bar a[data-tier="4"] { display: inline-block; }
 }
 
 @media (max-width: 720px) {
@@ -949,7 +992,6 @@ body > header::before {
     align-items: center;
     justify-content: center;
     border-radius: 999px;
-    corner-shape: squircle;
 }
 
 .hamburger-button svg {
@@ -995,8 +1037,8 @@ body > header::before {
 /* Tablet band: page content stays at the 18px base. The body drops to 17px
    here (next rule) only so the full nav fits above the hamburger breakpoint;
    letting the reading text shrink too left tablet with the smallest type above
-   phone size inside the same 740px measure as desktop - up to ~91 characters
-   a line. Header and footer sit outside <main>, so they keep the 17px. */
+   phone size inside the same measure as desktop - too many characters a
+   line. Header and footer sit outside <main>, so they keep the 17px. */
 @media (min-width: 720.02px) and (max-width: 1000px) {
     main {
         font-size: 18px;
@@ -1067,8 +1109,10 @@ body > header::before {
         backdrop-filter: blur(20px) saturate(180%);
         -webkit-backdrop-filter: blur(20px) saturate(180%);
         border: 1px solid var(--capsule-border);
+        /* Half the closed bar's height, so it's a pill. Round, not squircle: a
+           squircle flattens a pill's ends. */
         border-radius: 26px;
-        corner-shape: squircle;
+        corner-shape: round;
         padding: 8px 8px 8px 23px;
         gap: 12px;
         position: absolute;
@@ -1287,7 +1331,11 @@ body > header::before {
    the tuck tightens too - 50 desktop / 35 tablet / 5 iPhone. Scoped to main's
    .container (the footer also uses .container). */
 body:has(article) main .container {
-    margin-top: var(--post-gap);
+    /* On short windows (a 13" MacBook Air) the full gap pushes the post down
+       for nothing, so it scales with the window height: 7svh, never under
+       2.5rem, reaching the full --post-gap by ~1260px tall. The tablet and
+       phone rules below set their own. */
+    margin-top: min(var(--post-gap), max(2.5rem, 7svh));
     padding-top: 0;
 }
 body:has(article) main .container:has(.twitch-live:not([hidden])) {

@@ -28,8 +28,8 @@ body:has(.archive) {
     display: block;
     width: 100%;
     padding: 12px 18px 12px 46px;
+    /* A plain pill: a squircle at a 999px radius flattens into a rectangle. */
     border-radius: 999px;
-    corner-shape: squircle;
     border: 1px solid var(--border);
     background: var(--bg-secondary);
     color: var(--text-secondary);

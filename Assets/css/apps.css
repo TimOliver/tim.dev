@@ -15,9 +15,10 @@
    - circular corner at 22% for Safari until it supports corner-shape. An
      exported icon mask measured as a 23.3% circular arc, but on device that
      read slightly over-rounded; 22% (14px on the 64px tile) matches by eye;
-   - where corner-shape exists, a squircle at 32%: iOS's own continuous corner
-     spreads ~1.5x its nominal 22.4% radius along each edge, and a CSS
-     squircle curves over exactly its radius, so ~32% matches the device.
+   - where corner-shape exists, a squircle at 37%: iOS's own continuous corner
+     spreads well past its nominal 22.4% radius along each edge, and a CSS
+     squircle curves over exactly its radius. ~32% was the estimate; 37%
+     matched the device by eye.
    The img fill inside comes from the shared rule (collection.css). */
 .app-icon {
     flex: 0 0 auto;
@@ -31,7 +32,7 @@
 
 @supports (corner-shape: squircle) {
     .app-icon {
-        border-radius: 32%;
+        border-radius: 37%;
         corner-shape: squircle;
     }
 }
@@ -91,6 +92,15 @@
     corner-shape: squircle;
     overflow: hidden;
     background: var(--bg-secondary);
+}
+
+/* Where corner-shape works, a larger radius to read as the same corner as the
+   round 18px fallback: 30px, by eye. (The detail page's frame below stays
+   square-cornered; its wrapper does the rounding.) */
+@supports (corner-shape: squircle) {
+    .app-hero {
+        border-radius: 30px;
+    }
 }
 
 .collection-detail-shot .app-hero {
