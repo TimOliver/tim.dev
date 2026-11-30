@@ -249,6 +249,33 @@ final class EncoderTests: XCTestCase {
         }
     }
 
+    /// ImageIO's decode is the old reference. In 4:2:0 its chroma upsampling
+    /// differs (by up to ~11 levels on this card), so compare each against the
+    /// source rather than against each other.
+    func testJPEGDecodeIsAtLeastAsFaithfulAsImageIO() throws {
+        let source = Self.card(97, 31)  // odd sizes exercise the upsampler's edges
+        func error(_ b: Bitmap) -> (mean: Double, worst: Int) {
+            var sum = 0, worst = 0
+            for i in 0..<b.pixels.count where i % 4 != 3 {
+                let d = abs(Int(b.pixels[i]) - Int(source.pixels[i]))
+                sum += d
+                worst = max(worst, d)
+            }
+            return (Double(sum) / Double(source.width * source.height * 3), worst)
+        }
+        for full in [true, false] {
+            let data = Data(try Fixture.jpeg(source, quality: 90, full: full, icc: Fixture.icc))
+            let ours = try ImageDecoding.decode(data), theirs = try ImageDecoding.decodeWithImageIO(data)
+            XCTAssertEqual(ours.width, theirs.width)
+            XCTAssertEqual(ours.height, theirs.height)
+            XCTAssertFalse(ours.hasAlpha)
+            XCTAssertEqual(ours.iccProfile, theirs.iccProfile)
+            let (a, b) = (error(ours), error(theirs))
+            XCTAssertLessThanOrEqual(a.mean, b.mean + 0.02, "mean error, full chroma \(full)")
+            XCTAssertLessThanOrEqual(a.worst, b.worst, "worst error, full chroma \(full)")
+        }
+    }
+
     func testPNGRoundTripIsExact() throws {
         var source = Fixture.noise(97, 31, alpha: true)
         Fixture.setPixel(&source, 3, 3, (10, 20, 30, 0))
