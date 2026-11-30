@@ -148,9 +148,15 @@ body:has(.collection-detail) {
     color: var(--text);
 }
 
+/* The prose caps at the site's reading measure (--text-measure, ~75
+   characters a line; on wide screens 1fr ran past 90) beside the 360px
+   details card. On wide screens the pair is inset (centred under the hero)
+   rather than stretching the card to fill the row. */
 .collection-detail-body {
     display: grid;
-    grid-template-columns: 1fr 360px;
+    grid-template-columns: minmax(0, var(--text-measure)) 360px;
+    max-width: calc(var(--text-measure) + 3em + 360px);
+    margin-inline: auto;
     gap: 3em;
     align-items: start;
 }
