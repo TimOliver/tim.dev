@@ -3,12 +3,17 @@
 //
 // PNGs decode through swift-png, which gives their exact stored values (a
 // CoreGraphics redraw can nudge them by a level, and that noise costs a
-// lossless re-encode dearly). JPEGs and GIFs decode through ImageIO.
+// lossless re-encode dearly). JPEGs decode through swift-jpeg: ImageIO hands
+// large baseline JPEGs to Apple silicon's hardware decoder, which rounds
+// differently from its software path, so a Mac and a CI runner made
+// different variants from the same file. GIFs (and any JPEG swift-jpeg can't
+// read, such as CMYK) decode through ImageIO.
 
 import Accelerate
 import CoreGraphics
 import Foundation
 import ImageIO
+import JPEG
 import PNG
 
 struct Bitmap {
@@ -57,6 +62,12 @@ enum ImageDecoding {
     static func decode(_ data: Data) throws -> Bitmap {
         let bytes = [UInt8](data)
         if bytes.starts(with: PNGFile.signature) { return try decodePNG(bytes) }
+        if bytes.starts(with: [0xFF, 0xD8]), let bitmap = try decodeJPEG(bytes) { return bitmap }
+        return try decodeWithImageIO(data)
+    }
+
+    static func decodeWithImageIO(_ data: Data) throws -> Bitmap {
+        let bytes = [UInt8](data)
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
               let image = CGImageSourceCreateImageAtIndex(source, 0, nil)
         else { throw ToolError("cannot identify image file") }
@@ -80,6 +91,82 @@ enum ImageDecoding {
         let hasAlpha = colorType == 4 || colorType == 6 || file.chunks.contains { $0.type == "tRNS" }
         return Bitmap(width: image.size.x, height: image.size.y, pixels: pixels, hasAlpha: hasAlpha,
                       iccProfile: rgbProfile(image.metadata.colorProfile?.profile))
+    }
+
+    /// A YCbCr or greyscale JPEG, or nil for anything else. swift-jpeg does
+    /// the entropy decode and IDCT; chroma upsampling and the conversion to
+    /// RGB are done here. Its own upsampler is generic code that runs
+    /// unspecialised from another module (~6 s for a 4 MP photo, against
+    /// ~30 ms here), and its RGB conversion truncates rather than rounds,
+    /// darkening everything by half a level on average.
+    private static func decodeJPEG(_ bytes: [UInt8]) throws -> Bitmap? {
+        var stream = JPEGByteSource(bytes)
+        guard let spectral = try? JPEG.Data.Spectral<JPEG.Common>.decompress(stream: &stream) else { return nil }
+        switch spectral.layout.format {
+        case .ycc8, .y8: break
+        default: return nil  // an unusual component layout: let ImageIO interpret it
+        }
+        let planar = spectral.idct()
+        let width = planar.size.x, height = planar.size.y
+        let channels = (0..<planar.count).map { upsample(planar[$0], to: planar.size, scale: planar.layout.scale) }
+        var pixels = [UInt8](repeating: 255, count: width * height * 4)
+        @inline(__always) func byte(_ v: Float) -> UInt8 { UInt8(max(0, min(255, v.rounded()))) }
+        if channels.count == 1 {
+            for i in 0..<width * height {
+                let y = UInt8(clamping: channels[0][i])
+                pixels[i * 4] = y; pixels[i * 4 + 1] = y; pixels[i * 4 + 2] = y
+            }
+        } else {
+            let (luma, blue, red) = (channels[0], channels[1], channels[2])
+            for i in 0..<width * height {
+                let y = Float(luma[i]), cb = Float(blue[i]) - 128, cr = Float(red[i]) - 128
+                pixels[i * 4] = byte(y + 1.402 * cr)
+                pixels[i * 4 + 1] = byte(y - 0.344136 * cb - 0.714136 * cr)
+                pixels[i * 4 + 2] = byte(y + 1.772 * cb)
+            }
+        }
+        return Bitmap(width: width, height: height, pixels: pixels, hasAlpha: false,
+                      iccProfile: rgbProfile(try JPEGFile(bytes).iccProfile))
+    }
+
+    /// One plane at full image size. A subsampled plane is filled in
+    /// bilinearly with its samples centred on the pixels they cover (as
+    /// libjpeg's default "fancy" upsampling does), the same arithmetic as
+    /// swift-jpeg's `interleaved()`.
+    private static func upsample(_ plane: JPEG.Data.Planar<JPEG.Common>.Plane, to size: (x: Int, y: Int),
+                                 scale: (x: Int, y: Int)) -> [UInt16] {
+        let (planeWidth, planeHeight) = plane.size
+        var samples = [UInt16](repeating: 0, count: planeWidth * planeHeight)
+        for y in 0..<planeHeight { for x in 0..<planeWidth { samples[y * planeWidth + x] = plane[x: x, y: y] } }
+        let (width, height) = size
+        if plane.factor == scale {
+            var out = [UInt16](repeating: 0, count: width * height)
+            for y in 0..<height { for x in 0..<width { out[y * width + x] = samples[y * planeWidth + x] } }
+            return out
+        }
+        // For each output column (and row): the two source samples and the weight of the second.
+        func taps(_ count: Int, factor: Int, scale: Int, last: Int) -> [(Int, Int, Float)] {
+            (0..<count).map { o in
+                let (i, f) = (factor - scale + 2 * factor * o).quotientAndRemainder(dividingBy: 2 * scale)
+                return (i, min(i + 1, last), max(0, min(Float(f) / Float(2 * scale), 1)))
+            }
+        }
+        let columns = taps(width, factor: plane.factor.x, scale: scale.x, last: planeWidth - 1)
+        let rows = taps(height, factor: plane.factor.y, scale: scale.y, last: planeHeight - 1)
+        var out = [UInt16](repeating: 0, count: width * height)
+        samples.withUnsafeBufferPointer { s in
+            out.withUnsafeMutableBufferPointer { o in
+                for (y, (top, bottom, ty)) in rows.enumerated() {
+                    let r0 = top * planeWidth, r1 = bottom * planeWidth
+                    for (x, (left, right, tx)) in columns.enumerated() {
+                        let upper = Float(s[r0 + left]) * (1 - tx) + Float(s[r0 + right]) * tx
+                        let lower = Float(s[r1 + left]) * (1 - tx) + Float(s[r1 + right]) * tx
+                        o[y * width + x] = UInt16((upper * (1 - ty) + lower * ty).rounded())
+                    }
+                }
+            }
+        }
+        return out
     }
 
     /// Draws a CGImage into straight-alpha RGBA. An RGB image keeps its own
@@ -118,6 +205,18 @@ enum ImageDecoding {
 
 /// An in-memory source for swift-png.
 struct ByteSource: PNG.BytestreamSource {
+    let bytes: [UInt8]
+    var position = 0
+    init(_ bytes: [UInt8]) { self.bytes = bytes }
+    mutating func read(count: Int) -> [UInt8]? {
+        guard position + count <= bytes.count else { return nil }
+        defer { position += count }
+        return Array(bytes[position..<position + count])
+    }
+}
+
+/// An in-memory source for swift-jpeg.
+struct JPEGByteSource: JPEG.Bytestream.Source {
     let bytes: [UInt8]
     var position = 0
     init(_ bytes: [UInt8]) { self.bytes = bytes }
