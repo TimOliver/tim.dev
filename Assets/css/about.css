@@ -792,6 +792,14 @@ a.about-co .about-co-icon {
     overflow: hidden;
 }
 
+/* Where corner-shape works, a larger radius to read as the same corner as the
+   round 14px fallback: 30px, by eye. */
+@supports (corner-shape: squircle) {
+    .gallery-card-photo {
+        border-radius: 30px;
+    }
+}
+
 /* The photo fills the card and crops to it. Per-image object-position (inline) keeps the subject in frame where
    the source isn't 3:2. Dragging the carousel must not start a native image
    drag, hence user-drag/select off (and draggable="false" in the markup). */
