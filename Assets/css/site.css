@@ -201,7 +201,7 @@ article {
     --post-header-gap: 2.5rem;
     margin-top: 0;
     /* Adjacent-collapses with the inter-post margin-top below (equal, so the
-       gap is exactly --post-gap). Also sets the last-article→footer gap. */
+       gap is exactly --post-gap). The last post halves it (below). */
     margin-bottom: var(--post-gap);
 }
 
@@ -212,12 +212,12 @@ article {
    short centred 56px rule (2026-09) pulled the eye away from the next title.
    Only matches the multi-post home page (single-post pages have one
    <article>). */
-/* A post with no comments yet ends on the collapsed "Add a comment" bar; the
-   full --post-gap below that lone bar read as a hole above the footer. Tuck
-   the footer up while Comentario's comment list is empty - the rule stops
-   matching the moment a comment exists, restoring the normal gap. */
-article:has(.comentario-comments:empty) {
-    margin-bottom: min(var(--post-gap), 3rem);
+/* The last post's gap down to the footer is half the gap between posts: the
+   full --post-gap read as a hole above the footer, below the comments or the
+   lone "Add a comment" bar alike. (It collapses with .container's 30px bottom
+   margin, so phones keep 30px.) */
+article:last-of-type {
+    margin-bottom: calc(var(--post-gap) / 2);
 }
 
 article + article {
