@@ -76,6 +76,14 @@ body:has(.contact) {
     align-self: start;
 }
 
+/* A squircle curves over its whole radius, so where corner-shape works the
+   card takes a far larger one than the round 24px fallback: 55px, by eye. */
+@supports (corner-shape: squircle) {
+    .contact-card {
+        border-radius: 55px;
+    }
+}
+
 .contact-card dl {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);

@@ -196,6 +196,14 @@ body:has(.collection-detail) {
     corner-shape: squircle;
 }
 
+/* A squircle curves over its whole radius, so where corner-shape works the
+   card takes a far larger one than the round 24px fallback: 55px, by eye. */
+@supports (corner-shape: squircle) {
+    .collection-details-card {
+        border-radius: 55px;
+    }
+}
+
 /* As with About's Colophon: beside the prose, the card plainly belongs to the
    page and a "Details" title only competes with it, so the heading shows once
    the card stacks under the text (phones). It stays in the accessibility

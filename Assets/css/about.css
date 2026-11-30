@@ -876,6 +876,15 @@ a.about-co .about-co-icon {
     corner-shape: squircle;
 }
 
+/* A squircle curves over its whole radius, so where corner-shape works the
+   card takes a far larger one than the round 24px fallback: 50px, by eye
+   (the Contact and Details cards use 55px). */
+@supports (corner-shape: squircle) {
+    .about-colophon {
+        border-radius: 50px;
+    }
+}
+
 /* The <dl> itself is the shared .spec-list component (site.css). */
 
 /* Mid widths (the "compressed" tablet band between the 720px single-column
