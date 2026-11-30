@@ -312,6 +312,14 @@ article img.hero {
     corner-shape: squircle;
 }
 
+/* Where corner-shape works, a larger radius to read as the same corner as the
+   round 30px fallback: 45px, by eye. */
+@supports (corner-shape: squircle) {
+    article img.hero {
+        border-radius: 45px;
+    }
+}
+
 /* On desktop and tablet the hero also fits the window's height, leaving ~5
    lines of text above the fold: 480px is the header, title block, badge row
    and gap above the hero, plus those lines. It shrinks as a whole rather than
