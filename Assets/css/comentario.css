@@ -322,12 +322,15 @@
 
 /* Rename the score sort "Votes" -> "Popular" (it sorts by like count). Hide the
    literal text (font-size:0) and supply our label via ::before; the caret is
-   already hidden above. Same rem size/weight as the siblings so it matches. */
-.comentario-root .comentario-sort-buttons .comentario-btn:first-child {
+   already hidden above. Same rem size/weight as the siblings so it matches.
+   Each button sits in its own <li>, so it's the first <li> that picks it out
+   (`.comentario-btn:first-child` matched all three and labelled every one
+   "Popular"). */
+.comentario-root .comentario-sort-buttons > li:first-child > .comentario-btn {
     font-size: 0;
 }
 
-.comentario-root .comentario-sort-buttons .comentario-btn:first-child::before {
+.comentario-root .comentario-sort-buttons > li:first-child > .comentario-btn::before {
     content: "Popular";
     font-size: 0.9rem;
     font-weight: 700;
@@ -924,6 +927,15 @@
    on it so the text sits snug under the name (other paragraphs keep their gap). */
 .comentario-root .comentario-card-body > p:first-child {
     margin-top: 0;
+}
+
+/* Paragraph spacing matches the article's (1.5em, about one line - see `p` in
+   site.css); Comentario's 6px left a two-paragraph comment reading as one
+   block. Its own rule is .comentario-root .comentario-card .comentario-card-body
+   p (0,3,1) and loads after this file, so :not(:last-child) adds the specificity
+   to win. The last paragraph keeps its small gap above the action tray. */
+.comentario-root .comentario-card .comentario-card-body p:not(:last-child) {
+    margin-bottom: 1.5em;
 }
 
 /* Same indent for the comment action tray. Scoped to the card so it doesn't
