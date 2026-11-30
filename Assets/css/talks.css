@@ -116,8 +116,8 @@
     color: var(--text);
     background: var(--bg-secondary);
     border: 1px solid var(--border);
+    /* A plain pill: a squircle at a 999px radius flattens into a rectangle. */
     border-radius: 999px;
-    corner-shape: squircle;
     /* A long query ends with an ellipsis when the field isn't focused. */
     text-overflow: ellipsis;
 }
