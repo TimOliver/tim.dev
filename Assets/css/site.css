@@ -620,6 +620,26 @@ body > header::before {
     transition: transform 0.6s var(--hover-spring);
 }
 
+/* The compact bar always shows About and Archive; the other sections join as
+   the window widens (data-tier in header.html: Apps, Talks, Code, Art). Each
+   breakpoint is where that set clears the logo by 24px in Chrome, rounded up
+   ~10px for Safari's slightly wider SF Pro. Above 720px the full menu shows. */
+.menu-closed-bar a[data-tier] {
+    display: none;
+}
+@media (min-width: 460px) {
+    .menu-closed-bar a[data-tier="1"] { display: inline-block; }
+}
+@media (min-width: 520px) {
+    .menu-closed-bar a[data-tier="2"] { display: inline-block; }
+}
+@media (min-width: 580px) {
+    .menu-closed-bar a[data-tier="3"] { display: inline-block; }
+}
+@media (min-width: 625px) {
+    .menu-closed-bar a[data-tier="4"] { display: inline-block; }
+}
+
 @media (max-width: 720px) {
     #menu a:hover,
     .menu-closed-bar a:hover {
