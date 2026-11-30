@@ -196,6 +196,23 @@ body:has(.collection-detail) {
     corner-shape: squircle;
 }
 
+/* As with About's Colophon: beside the prose, the card plainly belongs to the
+   page and a "Details" title only competes with it, so the heading shows once
+   the card stacks under the text (phones). It stays in the accessibility
+   tree. */
+@media (min-width: 720.02px) {
+    .collection-detail-body .card-heading {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+}
+
 /* ----- Detail header - shared by App/Code/Art/Talk detail pages. -----
    (The key/value details table beside it is .spec-list in site.css.) */
 .collection-detail-name {
