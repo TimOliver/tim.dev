@@ -4,7 +4,7 @@
    style (text colour, quiet underline, red on hover). */
 
 .info {
-    max-width: 740px;
+    max-width: var(--text-measure);
     margin: 40px auto 0;
 }
 

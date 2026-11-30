@@ -43,7 +43,7 @@ final class ArticleImagesTests: XCTestCase {
         let doc = try SwiftSoup.parseBodyFragment(html)
         XCTAssertEqual(try doc.select("a").size(), 1)
         XCTAssertEqual(try doc.select("a").first()?.attr("data-lightbox"), "photos")
-        XCTAssertTrue(try doc.select("img").first()?.attr("sizes").contains("365px") == true)
+        XCTAssertTrue(try doc.select("img").first()?.attr("sizes").contains("315px") == true)
     }
 
     @MainActor

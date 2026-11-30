@@ -6,11 +6,14 @@ import SwiftSoup
 /// Adds responsive delivery to post images without changing their original
 /// lightbox targets. Native loading/srcset also work when JavaScript is off.
 enum ArticleImages {
+    /// The body text column, `--text-measure` in site.css.
+    static let textMeasure = 640
+
     static func hero(_ path: String, eager: Bool) -> String {
         guard let entry = metadata(for: path) else {
             return #"<img class="hero" src="\#(escape(path))" alt="" loading="\#(eager ? "eager" : "lazy")">"#
         }
-        return #"<img class="hero" src="\#(escape(path))" srcset="\#(escape(entry.srcset))" sizes="\#(sizes(maxWidth: 840))" width="\#(entry.width)" height="\#(entry.height)" alt="" loading="\#(eager ? "eager" : "lazy")" decoding="async"\#(eager ? #" fetchpriority="high""# : "")>"#
+        return #"<img class="hero" src="\#(escape(path))" srcset="\#(escape(entry.srcset))" sizes="\#(sizes(maxWidth: 840))" width="\#(entry.width)" height="\#(entry.height)" style="--hero-ratio:\#(String(format: "%.4f", Double(entry.width) / Double(entry.height)))" alt="" loading="\#(eager ? "eager" : "lazy")" decoding="async"\#(eager ? #" fetchpriority="high""# : "")>"#
     }
 
     /// Normalize every image node, including images sharing paragraphs with
@@ -61,10 +64,10 @@ enum ArticleImages {
 
                     if let gallery = ancestors.first(where: { $0.hasClass("post-gallery") }) {
                         let columns = try gallery.attr("style").contains("--gallery-cols: 2") ? 2 : 3
-                        try image.attr("sizes", sizes(maxWidth: 740, columns: columns))
+                        try image.attr("sizes", sizes(maxWidth: textMeasure, columns: columns))
                     } else {
-                        let portrait = sizes(maxWidth: min(740, width))
-                        let landscape = "(orientation: landscape) and (max-height: 500px) min(calc(100vw - 40px), \(min(740, landscapeWidth))px), "
+                        let portrait = sizes(maxWidth: min(textMeasure, width))
+                        let landscape = "(orientation: landscape) and (max-height: 500px) min(calc(100vw - 40px), \(min(textMeasure, landscapeWidth))px), "
                         try image.attr("sizes", landscape + portrait)
                     }
                 }
@@ -103,8 +106,8 @@ enum ArticleImages {
         return nil
     }
 
-    /// Match the article/container gutters and the 740px text / 840px hero
-    /// measures. Gallery candidates reflect their individual column widths.
+    /// Match the article/container gutters and the text (`textMeasure`) / 840px
+    /// hero measures. Gallery candidates reflect their individual column widths.
     private static func sizes(maxWidth: Int, columns: Int = 1) -> String {
         let gap = (columns - 1) * 10
         func value(_ gutter: Int) -> String {
