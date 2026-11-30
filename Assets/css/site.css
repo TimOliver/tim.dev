@@ -1302,7 +1302,11 @@ body > header::before {
    the tuck tightens too - 50 desktop / 35 tablet / 5 iPhone. Scoped to main's
    .container (the footer also uses .container). */
 body:has(article) main .container {
-    margin-top: var(--post-gap);
+    /* On short windows (a 13" MacBook Air) the full gap pushes the post down
+       for nothing, so it scales with the window height: 7svh, never under
+       2.5rem, reaching the full --post-gap by ~1260px tall. The tablet and
+       phone rules below set their own. */
+    margin-top: min(var(--post-gap), max(2.5rem, 7svh));
     padding-top: 0;
 }
 body:has(article) main .container:has(.twitch-live:not([hidden])) {
