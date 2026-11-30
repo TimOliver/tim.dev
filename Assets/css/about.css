@@ -68,8 +68,8 @@ body:has(.about) {
     display: block;
     width: 2.9em;
     height: 2.9em;
-    /* 25%, tuned by eye on a desktop monitor. corner-shape gives the squircle
-       in browsers that support it; elsewhere it's a plain 25% round corner. */
+    /* A plain 25% round corner, tuned by eye on a desktop monitor, until the
+       browser supports corner-shape (below). */
     border-radius: 25%;
     corner-shape: squircle;
     /* The shared image hairline, so the white tiles still read on the white
@@ -77,6 +77,13 @@ body:has(.about) {
        so it's an outline pulled inside. */
     outline: 1px solid var(--image-stroke);
     outline-offset: -1px;
+}
+/* A squircle curves over its whole radius, so it needs a far larger one
+   than the round fallback to read as the same corner: 50%, by eye. */
+@supports (corner-shape: squircle) {
+    .about-co-icon {
+        border-radius: 50%;
+    }
 }
 /* Icons link to the same place as the company name (a duplicate link, so
    it's out of the tab order and hidden from screen readers in the markup). On
