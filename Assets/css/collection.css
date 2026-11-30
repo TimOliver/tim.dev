@@ -108,6 +108,14 @@ body:has(.collection-detail) {
     will-change: transform;
 }
 
+/* Where corner-shape works, a larger radius to read as the same corner as the
+   round 18px fallback: 45px, by eye. */
+@supports (corner-shape: squircle) {
+    .collection-card {
+        border-radius: 45px;
+    }
+}
+
 /* Whole-surface links (cards + the Talks featured hero) - never inherit the
    content-link red/underline on hover (the global a:hover would otherwise
    out-specify text-decoration: none). */
