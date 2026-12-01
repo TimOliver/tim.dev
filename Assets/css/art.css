@@ -9,16 +9,8 @@
     scroll-margin-top: 90px;   /* clear the sticky header when jumped to */
 }
 
-/* Section heading + blurb match the About page's section header + subtitle
-   (.about-section-header h2 / .about-section-subtitle) for a consistent look. */
-.art-section-title {
-    font-size: 2.2em;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--heading);
-    margin: 0;
-}
-
+/* Section blurb matches the About page's subtitle (.about-section-subtitle); the
+   heading is the shared .section-heading (site.css). */
 .art-section-blurb {
     font-size: 1.05em;
     font-weight: 500;
@@ -73,14 +65,6 @@
 @media (max-width: 900px) {
     .art-grid {
         grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 720px) {
-    /* Match the About section headers' mobile shrink (about.css) - the desktop
-       2.2em title dominates a phone screen. */
-    .art-section-title {
-        font-size: 2.1em;
     }
 }
 

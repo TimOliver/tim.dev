@@ -152,7 +152,7 @@ enum CollectionRenderer {
         // inside it, then a <dl> of escaped label/value pairs on the same
         // rounded card as the About page's Colophon and the Contact details.
         var s = #"<span class="card-heading">Details</span>"#
-        s += #"<div class="collection-details-card">"#
+        s += #"<div class="detail-card collection-details-card">"#
         s += #"<dl class="spec-list">"#
         for (label, value) in rows {
             s += #"<dt>\#(escape(label))</dt><dd>\#(escape(value))</dd>"#
@@ -188,7 +188,7 @@ enum CollectionRenderer {
     static func detailShell(dir: String, label: String, header: String, prose: String, sidebar: String) -> String {
 
         // Outer wrapper + a "Back to <label>" link to the collection index.
-        var s = #"<div class="collection collection-detail">"#
+        var s = #"<div class="collection collection-detail quiet-links">"#
         s += #"<a class="collection-back" href="/\#(dir)/">&lsaquo; Back to \#(label)</a>"#
 
         // The caller's per-collection header/media block drops in verbatim.
@@ -203,12 +203,12 @@ enum CollectionRenderer {
         return s
     }
 
-    /// The magnifier icon inside a search-field wrap; `className` scopes it to
-    /// the page's own CSS (.archive-search-icon / .talks-search-icon).
-    static func searchIcon(className: String) -> String {
+    /// The magnifier icon inside a `.search-field` (styled by the shared
+    /// .search-field-icon rule in site.css).
+    static func searchIcon() -> String {
 
         // Inline SVG (no external request); purely decorative, so aria-hidden.
-        #"<svg class="\#(className)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>"#
+        #"<svg class="search-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>"#
     }
 
     /// The fixed back-to-top button (fades in on scroll - wired by site.js,

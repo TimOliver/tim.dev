@@ -62,7 +62,7 @@ extension AppRenderer {
 
         // Open the collection wrapper, lay down the page heading and intro
         // blurb, then open the grid the cards drop into.
-        var s = #"<div class="collection">"#
+        var s = #"<div class="collection quiet-links">"#
         s += #"<h1 class="page-title">Apps</h1>"#
         s += #"<p class="page-subtitle">I've been crafting software for over two decades. Here are some of the apps I've helped bring to life.</p>"#
         s += #"<div class="collection-grid">"#

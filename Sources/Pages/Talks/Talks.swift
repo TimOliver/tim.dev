@@ -58,7 +58,7 @@ extension TalksRenderer {
 
         // Page heading. The whole index is assembled into `s` as one HTML
         // string; each `s +=` appends the next fragment in document order.
-        var s = #"<div class="collection talks">"#
+        var s = #"<div class="collection talks quiet-links">"#
         s += #"<h1 class="page-title">Talks</h1>"#
         s += #"<p class="page-subtitle">A collection of some of the talks I've given over the years. Thanks for listening! Or, depending on the talk, I'm sorry.</p>"#
 
@@ -80,9 +80,9 @@ extension TalksRenderer {
         // Controls: search + topic/year filters. They inline onto one row at
         // max width and stack (search on its own line) when shrunk.
         s += #"<div class="talks-controls">"#
-        s += #"<div class="talks-search-wrap">"#
-        s += CollectionRenderer.searchIcon(className: "talks-search-icon")
-        s += #"<input type="search" class="talks-search" aria-label="Search talks" placeholder="Search talks by title, event, or topic…">"#
+        s += #"<div class="search-field talks-search-wrap">"#
+        s += CollectionRenderer.searchIcon()
+        s += #"<input type="search" class="search-field-input talks-search" aria-label="Search talks" placeholder="Search talks by title, event, or topic…">"#
         s += "</div>"
 
         // Topic filter row: an always-present "All" chip, then one chip per

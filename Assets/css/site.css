@@ -998,17 +998,6 @@ body > header::before {
     display: block;
 }
 
-.menu-toggle-input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    border: 0;
-}
-
 .hamburger-button .icon-close {
     position: absolute;
     inset: 6px 10px;
@@ -1032,6 +1021,109 @@ body > header::before {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+}
+
+/* ---------- Shared components ----------
+   One definition each for pieces several pages use. Page stylesheets keep only
+   their layout (width, margins, placement) and any deliberate variant. */
+
+/* Search field (Archive, Talks, the 404 page): a pill with a magnifying glass
+   inside its left edge. Markup: .search-field > svg.search-field-icon +
+   input.search-field-input. A plain pill: a squircle at a 999px radius
+   flattens into a rectangle. */
+.search-field {
+    position: relative;
+}
+
+.search-field-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--text-tertiary);
+    pointer-events: none;
+}
+
+.search-field-input {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 12px 18px 12px 46px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-secondary);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9em;
+    /* A long query ends with an ellipsis when the field isn't focused. */
+    text-overflow: ellipsis;
+}
+
+.search-field-input::placeholder {
+    color: var(--text-tertiary);
+}
+
+/* Focus ring in the text colour (white in dark mode, black in light) - red
+   read as an error state. */
+.search-field-input:focus {
+    outline: none;
+    border-color: var(--text);
+}
+
+/* Details card (About's Colophon, the Contact card, the detail pages' Details):
+   a grey surface with squircle corners, its .card-heading above it. Where
+   corner-shape works a squircle needs a far larger radius than the round 24px
+   fallback to read as the same corner: 55px, by eye (the Colophon takes 50px,
+   in about.css). */
+.detail-card {
+    padding: 20px 28px;
+    background: var(--bg-secondary);
+    border-radius: 24px;
+    corner-shape: squircle;
+}
+
+@supports (corner-shape: squircle) {
+    .detail-card {
+        border-radius: 55px;
+    }
+}
+
+@media (max-width: 720px) {
+    .detail-card {
+        padding: 16px 20px;
+    }
+}
+
+/* Quiet links in non-blog prose (the collection pages, the info pages, the 404
+   page): text colour with a soft underline, red on hover. Classed links (cards,
+   buttons) are left alone. */
+.quiet-links a:not([class]) {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--text-tertiary);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.quiet-links a:not([class]):hover {
+    color: var(--link);
+    text-decoration-color: currentColor;
+}
+
+/* Big section heading: About and Art sections, Archive years. */
+.section-heading {
+    font-size: 2.2em;
+    font-weight: 700;
+    line-height: 1;
+    margin: 0;
+}
+
+@media (max-width: 720px) {
+    .section-heading {
+        font-size: 2.1em;
+    }
 }
 
 /* Tablet band: page content stays at the 18px base. The body drops to 17px

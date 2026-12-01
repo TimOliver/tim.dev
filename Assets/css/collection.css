@@ -30,21 +30,7 @@ body:has(.collection-detail) {
     margin-top: 40px;
 }
 
-/* Plain text links in collection prose (descriptions, section blurbs) read in
-   the text colour with a quiet underline and only turn red on hover, like the
-   sidebar and Contact links. The red link colour is for the blog. Classed
-   anchors (cards, badges, filters) keep their own styling. */
-.collection a:not([class]) {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-color: var(--text-tertiary);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-}
-.collection a:not([class]):hover {
-    color: var(--link);
-    text-decoration-color: currentColor;
-}
+/* Plain links in collection prose are the shared .quiet-links (site.css). */
 
 /* On short viewports the whole detail column narrows (centred) so its aspect-ratio
    hero fits vertically with the header and a peek of prose still on screen - the
@@ -193,24 +179,9 @@ body:has(.collection-detail) {
     margin-top: 2em;
 }
 
-/* The detail sidebar's Details list sits on the same rounded card as the
-   About page's Colophon and the Contact details: grey surface, squircle
-   corners, its .card-heading above it. Badges and Links stay outside the
-   card, beneath it. */
-.collection-details-card {
-    padding: 20px 28px;
-    background: var(--bg-secondary);
-    border-radius: 24px;
-    corner-shape: squircle;
-}
-
-/* A squircle curves over its whole radius, so where corner-shape works the
-   card takes a far larger one than the round 24px fallback: 55px, by eye. */
-@supports (corner-shape: squircle) {
-    .collection-details-card {
-        border-radius: 55px;
-    }
-}
+/* The detail sidebar's Details list sits on the shared .detail-card (site.css),
+   its .card-heading above it. Badges and Links stay outside the card, beneath
+   it. */
 
 /* As with About's Colophon: beside the prose, the card plainly belongs to the
    page and a "Details" title only competes with it, so the heading shows once
@@ -315,10 +286,6 @@ body:has(.collection-detail) {
 }
 
 @media (max-width: 720px) {
-    /* Same phone padding as the About page's Colophon card. */
-    .collection-details-card {
-        padding: 16px 20px;
-    }
     .collection-detail-name {
         font-size: 2.1em;
     }

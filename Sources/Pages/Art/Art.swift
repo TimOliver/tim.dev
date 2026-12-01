@@ -66,7 +66,7 @@ extension ArtRenderer {
     static func indexHTML(for sections: [ArtSection]) -> String {
 
         // Outer collection wrapper + page heading and subtitle.
-        var s = #"<div class="collection">"#
+        var s = #"<div class="collection quiet-links">"#
         s += #"<h1 class="page-title">Art</h1>"#
         s += #"<p class="page-subtitle">Coding isn't my only passion. Here are some of the other creative escapades I get up to.</p>"#
 
@@ -83,7 +83,7 @@ extension ArtRenderer {
         // the optional blurb, then the card grid with its per-section column count.
         for sec in sections {
             s += #"<section class="art-section" id="\#(escape(sec.slug))">"#
-            s += #"<h2 class="art-section-title">\#(escape(sec.title))</h2>"#
+            s += #"<h2 class="section-heading">\#(escape(sec.title))</h2>"#
             if !sec.blurb.isEmpty {
                 s += #"<p class="art-section-blurb">\#(escape(sec.blurb))</p>"#
             }

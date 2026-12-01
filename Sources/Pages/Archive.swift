@@ -53,9 +53,9 @@ enum ArchivePage {
         s += #"<p class="page-subtitle">A trip down memory lane, from the very first post.</p>"#
 
         // Search (client-side title filter; wired in site.js).
-        s += #"<div class="archive-search-wrap">"#
-        s += CollectionRenderer.searchIcon(className: "archive-search-icon")
-        s += #"<input class="archive-search" type="search" aria-label="Search posts by title" placeholder="Search posts by title…">"#
+        s += #"<div class="search-field archive-search-wrap">"#
+        s += CollectionRenderer.searchIcon()
+        s += #"<input class="search-field-input archive-search" type="search" aria-label="Search posts by title" placeholder="Search posts by title…">"#
         s += "</div>"
 
         // Year sections - year + post count on the left, a flat list of posts
@@ -65,7 +65,7 @@ enum ArchivePage {
 
             // Left rail: the year heading and its own pluralised post count.
             s += #"<div class="archive-year-aside">"#
-            s += #"<h2>\#(group.year)</h2>"#
+            s += #"<h2 class="section-heading">\#(group.year)</h2>"#
             s += #"<span class="archive-year-count">\#(group.posts.count) post\#(group.posts.count == 1 ? "" : "s")</span>"#
             s += "</div>"  // archive-year-aside
 

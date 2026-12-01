@@ -6,44 +6,11 @@ body:has(.archive) {
     --page-width: 1000px;
 }
 
-/* Bottom margin lives on the wrap so the gap to the first result survives even
-   when the year chips hide during a search. */
+/* The field itself is the shared .search-field (site.css). Bottom margin lives
+   on the wrap so the gap to the first result survives even when the year chips
+   hide during a search. */
 .archive-search-wrap {
-    position: relative;
     margin: 0 auto 1em;
-}
-
-.archive-search-icon {
-    position: absolute;
-    left: 18px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 18px;
-    height: 18px;
-    color: var(--text-tertiary);
-    pointer-events: none;
-}
-
-.archive-search {
-    display: block;
-    width: 100%;
-    padding: 12px 18px 12px 46px;
-    /* A plain pill: a squircle at a 999px radius flattens into a rectangle. */
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--bg-secondary);
-    color: var(--text-secondary);
-    font: inherit;
-    font-size: 0.9em;
-    margin: 0;
-    text-overflow: ellipsis;
-}
-
-/* Text-colour focus ring, matching the Talks search. */
-.archive-search:focus {
-    outline: none;
-    border-color: var(--text);
-    color: var(--text);
 }
 
 /* Filtered-out rows / empty year sections (toggled by site.js). The no-results
@@ -67,10 +34,8 @@ body:has(.archive) {
 }
 
 
-.archive-year-aside h2 {
-    font-size: 2.6em;
-    font-weight: 700;
-    line-height: 1;
+/* Year heading is the shared .section-heading (site.css). */
+.archive-year-aside .section-heading {
     margin: 0 0 0.1em;
 }
 
@@ -108,9 +73,6 @@ body:has(.archive) {
     .archive-year {
         grid-template-columns: 1fr;
         row-gap: 1.2em;
-    }
-    .archive-year-aside h2 {
-        font-size: 2.1em;
     }
 }
 
