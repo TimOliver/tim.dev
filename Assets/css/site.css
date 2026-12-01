@@ -39,8 +39,9 @@
     /* Type scale for page content: --text-size is the reading size every page's
        <main> uses (posts, About, the collection pages, info pages, comments), and
        the sizes inside it are em-based, so the whole page follows it. 20px on
-       desktop and tablet (18px felt small on a 13" MacBook Air), stepping down
-       below the 720px phone breakpoint (see the overrides there). Header and
+       desktop (18px felt small on a 13" MacBook Air), 18px on tablets (held
+       closer, with physically larger points) and 16px on phones; see the
+       overrides at those breakpoints. Header and
        footer sit outside <main> on the body's own UI size. */
     --text-size: 20px;
     /* Reading measure: ~72 characters a line of 20px SF Pro Text. */
@@ -1140,9 +1141,14 @@ body > header::before {
     }
 }
 
-/* Tablet band. (Page content keeps --text-size; only the body/header UI size
-   drops to 17px, below, so the full nav fits above the hamburger breakpoint.) */
+/* Tablet band. */
 @media (min-width: 720.02px) and (max-width: 1000px) {
+    /* Tablets read page content at 18px, at the 640px measure (~75 characters a
+       line). (The body/header UI size drops to 17px separately, below.) */
+    :root {
+        --text-size: 18px;
+        --text-measure: 640px;
+    }
     /* Match the header's 24px inner padding (max-width 1000px below), so
        content lines up with the logo - e.g. iPhone landscape and iPad. */
     :root {
@@ -1382,7 +1388,14 @@ body > header::before {
     }
 
     :root {
-        --container-pad: 20px;
+        /* One column in the phone layout caps at --single-column-width (see
+           .container): a phone never reaches it, but the open iPhone Duo
+           (~685pt) would otherwise run text and images edge to edge. */
+        --single-column-width: 560px;
+        /* 20px on phones, easing out to 32px across the wide end of the phone
+           layout (480-720px, e.g. the open iPhone Duo) so content there isn't
+           edge to edge. Small phones are untouched (the 389px tier drops to 16px). */
+        --container-pad: clamp(20px, 5vw - 4px, 32px);
     }
 
     h1 {
@@ -1643,6 +1656,14 @@ footer {
     color: var(--text-secondary);
     font-weight: 500;
     font-size: 0.78em;
+}
+
+/* Phone layout: the column caps at --single-column-width, centred (the footer
+   follows, so it stays aligned). */
+@media (max-width: 720px) {
+    .container {
+        max-width: calc(var(--single-column-width) + 2 * var(--container-pad));
+    }
 }
 
 footer .container {
