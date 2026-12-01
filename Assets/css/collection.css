@@ -363,6 +363,16 @@ body:has(.collection-detail) {
     }
 }
 
+/* Touch screens (any width - an iPad, the open iPhone Duo) never show the hover
+   surface, so the card's side padding would only push the imagery in from the
+   page gutter and double the gap between columns. Drop it, as phones do, so
+   the cards line up with the page title and the column gap reads as one gap. */
+@media (hover: none) {
+    .collection-card {
+        padding-inline: 0;
+    }
+}
+
 /* The wide end of the phone layout (the open iPhone Duo) also fits two cards a
    row; the shared .wide-grid (site.css) breaks the grid out to the full width. */
 @media (min-width: 600px) and (max-width: 720px) {
