@@ -1205,6 +1205,20 @@ body > header::before {
     }
 }
 
+/* Full nav (above the phone layout): the logo-to-About gap joins the links'
+   even spread instead of being its own fixed gap, which drifted from the
+   gaps between the links (e.g. 30px against 53px at 1000px). A zero-width
+   first item in the space-between row puts one more equal gap before
+   About. */
+@media (min-width: 720.02px) {
+    #header-content {
+        column-gap: 0;
+    }
+    #menu::before {
+        content: "";
+    }
+}
+
 @media (max-width: 720px) {
     /* Body text steps down to 16px on phones once the hamburger menu takes
        over - a touch under the 17px tablet size for the narrow column. */
