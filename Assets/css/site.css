@@ -39,8 +39,9 @@
     /* Type scale for page content: --text-size is the reading size every page's
        <main> uses (posts, About, the collection pages, info pages, comments), and
        the sizes inside it are em-based, so the whole page follows it. 20px on
-       desktop and tablet (18px felt small on a 13" MacBook Air), stepping down
-       below the 720px phone breakpoint (see the overrides there). Header and
+       desktop (18px felt small on a 13" MacBook Air), 18px on tablets (held
+       closer, with physically larger points) and 16px on phones; see the
+       overrides at those breakpoints. Header and
        footer sit outside <main> on the body's own UI size. */
     --text-size: 20px;
     /* Reading measure: ~72 characters a line of 20px SF Pro Text. */
@@ -1140,9 +1141,14 @@ body > header::before {
     }
 }
 
-/* Tablet band. (Page content keeps --text-size; only the body/header UI size
-   drops to 17px, below, so the full nav fits above the hamburger breakpoint.) */
+/* Tablet band. */
 @media (min-width: 720.02px) and (max-width: 1000px) {
+    /* Tablets read page content at 18px, at the 640px measure (~75 characters a
+       line). (The body/header UI size drops to 17px separately, below.) */
+    :root {
+        --text-size: 18px;
+        --text-measure: 640px;
+    }
     /* Match the header's 24px inner padding (max-width 1000px below), so
        content lines up with the logo - e.g. iPhone landscape and iPad. */
     :root {
