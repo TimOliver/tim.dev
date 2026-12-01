@@ -55,7 +55,7 @@ extension CodeRenderer {
     static func gridHTML(for repos: [RepoInfo]) -> String {
 
         // Open the shared collection wrapper and the page heading block.
-        var s = #"<div class="collection">"#
+        var s = #"<div class="collection quiet-links">"#
         s += #"<h1 class="page-title">Code</h1>"#
         s += #"<p class="page-subtitle">A collection of some of the open source projects I've written, maintained or contributed to, and occasionally broken.</p>"#
 

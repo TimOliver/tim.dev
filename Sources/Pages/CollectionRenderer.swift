@@ -188,7 +188,7 @@ enum CollectionRenderer {
     static func detailShell(dir: String, label: String, header: String, prose: String, sidebar: String) -> String {
 
         // Outer wrapper + a "Back to <label>" link to the collection index.
-        var s = #"<div class="collection collection-detail">"#
+        var s = #"<div class="collection collection-detail quiet-links">"#
         s += #"<a class="collection-back" href="/\#(dir)/">&lsaquo; Back to \#(label)</a>"#
 
         // The caller's per-collection header/media block drops in verbatim.

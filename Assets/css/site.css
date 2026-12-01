@@ -1096,6 +1096,22 @@ body > header::before {
     }
 }
 
+/* Quiet links in non-blog prose (the collection pages, the info pages, the 404
+   page): text colour with a soft underline, red on hover. Classed links (cards,
+   buttons) are left alone. */
+.quiet-links a:not([class]) {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--text-tertiary);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.quiet-links a:not([class]):hover {
+    color: var(--link);
+    text-decoration-color: currentColor;
+}
+
 /* Tablet band: page content stays at the 18px base. The body drops to 17px
    here (next rule) only so the full nav fits above the hamburger breakpoint;
    letting the reading text shrink too left tablet with the smallest type above

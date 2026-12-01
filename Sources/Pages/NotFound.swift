@@ -34,7 +34,7 @@ struct NotFound: ErrorPage {
         <input class="search-field-input" type="search" name="q" placeholder="Search posts by title…" \
         aria-label="Search posts by title">\
         </form>\
-        <p class="not-found-home">Or head back <a href="/">home</a>.</p>\
+        <p class="not-found-home quiet-links">Or head back <a href="/">home</a>.</p>\
         </div>
         """)
     }

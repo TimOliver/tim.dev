@@ -66,7 +66,7 @@ extension ArtRenderer {
     static func indexHTML(for sections: [ArtSection]) -> String {
 
         // Outer collection wrapper + page heading and subtitle.
-        var s = #"<div class="collection">"#
+        var s = #"<div class="collection quiet-links">"#
         s += #"<h1 class="page-title">Art</h1>"#
         s += #"<p class="page-subtitle">Coding isn't my only passion. Here are some of the other creative escapades I get up to.</p>"#
 

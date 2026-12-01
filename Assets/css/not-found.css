@@ -47,16 +47,3 @@
     color: var(--text-secondary);
 }
 
-/* Non-blog prose link: text colour, quiet underline, red on hover. */
-.not-found-home a {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-color: var(--text-tertiary);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-}
-
-.not-found-home a:hover {
-    color: var(--link);
-    text-decoration-color: currentColor;
-}

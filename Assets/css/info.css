@@ -1,7 +1,7 @@
 /* ---------- Info pages (Acknowledgements, Privacy, Terms) ----------
    Plain reading pages: the global .page-title / .page-subtitle header, then
-   sections of prose at the reading measure. Links follow the non-blog prose
-   style (text colour, quiet underline, red on hover). */
+   sections of prose at the reading measure. Links are the shared .quiet-links
+   (site.css). */
 
 .info {
     max-width: var(--text-measure);
@@ -34,19 +34,6 @@
 .info-section p {
     line-height: 1.6;
     margin: 0 0 0.9em;
-}
-
-.info a:not([class]) {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-color: var(--text-tertiary);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-}
-
-.info a:not([class]):hover {
-    color: var(--link);
-    text-decoration-color: currentColor;
 }
 
 /* Acknowledgements: open-source notices grouped by licence - each
