@@ -877,16 +877,8 @@ a.about-co .about-co-icon {
     align-self: start;
 }
 
-.about-colophon {
-    padding: 20px 28px;
-    background: var(--bg-secondary);
-    border-radius: 24px;
-    corner-shape: squircle;
-}
-
-/* A squircle curves over its whole radius, so where corner-shape works the
-   card takes a far larger one than the round 24px fallback: 50px, by eye
-   (the Contact and Details cards use 55px). */
+/* The card surface is the shared .detail-card (site.css); the Colophon's
+   squircle sits a touch tighter than the others' 55px: 50px, by eye. */
 @supports (corner-shape: squircle) {
     .about-colophon {
         border-radius: 50px;
@@ -937,11 +929,6 @@ a.about-co .about-co-icon {
     /* The 48px desktop gutter above would otherwise carry down to phones. */
     body:has(.about) {
         --container-pad: 16px;
-    }
-    /* At 28px the label column plus the longest value (the repo URL, which can
-       only break at its <wbr>s) outgrew the column and pushed past the gutter. */
-    .about-colophon {
-        padding: 16px 20px;
     }
     .about-intro {
         grid-template-columns: 1fr;

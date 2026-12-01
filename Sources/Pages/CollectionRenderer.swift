@@ -152,7 +152,7 @@ enum CollectionRenderer {
         // inside it, then a <dl> of escaped label/value pairs on the same
         // rounded card as the About page's Colophon and the Contact details.
         var s = #"<span class="card-heading">Details</span>"#
-        s += #"<div class="collection-details-card">"#
+        s += #"<div class="detail-card collection-details-card">"#
         s += #"<dl class="spec-list">"#
         for (label, value) in rows {
             s += #"<dt>\#(escape(label))</dt><dd>\#(escape(value))</dd>"#

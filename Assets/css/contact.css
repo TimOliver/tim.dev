@@ -65,23 +65,13 @@ body:has(.contact) {
     margin-top: 0.9em;
 }
 
-/* Contact-details card - recreates the About "Tech Specs" card + hairline
-   table (kept independent of .about-colophon so About's markup stays decoupled). */
+/* Contact-details card: the shared .detail-card surface (site.css) with roomier
+   padding, holding its own hairline table. This rule loads after site.css, so
+   its padding also wins over the shared phone padding (until 480px, below). */
 .contact-card {
     padding: 26px 34px;
-    background: var(--bg-secondary);
-    border-radius: 24px;
-    corner-shape: squircle;
     margin: 0;
     align-self: start;
-}
-
-/* A squircle curves over its whole radius, so where corner-shape works the
-   card takes a far larger one than the round 24px fallback: 55px, by eye. */
-@supports (corner-shape: squircle) {
-    .contact-card {
-        border-radius: 55px;
-    }
 }
 
 .contact-card dl {
