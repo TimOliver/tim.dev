@@ -83,7 +83,7 @@ extension ArtRenderer {
         // the optional blurb, then the card grid with its per-section column count.
         for sec in sections {
             s += #"<section class="art-section" id="\#(escape(sec.slug))">"#
-            s += #"<h2 class="art-section-title">\#(escape(sec.title))</h2>"#
+            s += #"<h2 class="section-heading">\#(escape(sec.title))</h2>"#
             if !sec.blurb.isEmpty {
                 s += #"<p class="art-section-blurb">\#(escape(sec.blurb))</p>"#
             }

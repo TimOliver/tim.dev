@@ -203,13 +203,6 @@ a.about-co .about-co-icon {
     margin: 0 0 2em;
 }
 
-.about-section-header h2 {
-    font-size: 2.2em;
-    font-weight: 700;
-    line-height: 1;
-    margin: 0;
-}
-
 .about-section-subtitle {
     font-size: 1.05em;
     font-weight: 500;
@@ -947,9 +940,6 @@ a.about-co .about-co-icon {
     .about-portrait img {
         width: 220px;
         height: 267px;
-    }
-    .about-section-header h2 {
-        font-size: 2.1em;
     }
     .about-cols {
         grid-template-columns: 1fr;

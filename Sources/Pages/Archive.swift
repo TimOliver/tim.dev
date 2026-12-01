@@ -65,7 +65,7 @@ enum ArchivePage {
 
             // Left rail: the year heading and its own pluralised post count.
             s += #"<div class="archive-year-aside">"#
-            s += #"<h2>\#(group.year)</h2>"#
+            s += #"<h2 class="section-heading">\#(group.year)</h2>"#
             s += #"<span class="archive-year-count">\#(group.posts.count) post\#(group.posts.count == 1 ? "" : "s")</span>"#
             s += "</div>"  // archive-year-aside
 
