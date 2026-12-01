@@ -10,8 +10,9 @@
     gap: 12px;                          /* matte between the player and the metadata */
     /* Matches the hero-image width (--media-width), centred on the page; on narrow
        screens it caps to the viewport minus the same gutter as the content
-       (--container-pad), so its edges line up with the hero images. */
-    width: min(var(--media-width), calc(100vw - 2 * var(--container-pad)));
+       (--container-pad), and to the phone layout's single-column cap, so its
+       edges line up with the hero images. */
+    width: min(var(--media-width), calc(100vw - 2 * var(--container-pad)), var(--single-column-width, 100vw));
     margin-block: 0 60px;
     margin-left: 50%;
     transform: translateX(-50%);

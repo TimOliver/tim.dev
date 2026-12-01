@@ -920,9 +920,10 @@ a.about-co .about-co-icon {
 }
 
 @media (max-width: 720px) {
-    /* The 48px desktop gutter above would otherwise carry down to phones. */
+    /* The 48px desktop gutter above would otherwise carry down to phones: 16px,
+       easing out to the site's 32px at the wide end of the phone layout. */
     body:has(.about) {
-        --container-pad: 16px;
+        --container-pad: clamp(16px, 5vw - 4px, 32px);
     }
     .about-intro {
         grid-template-columns: 1fr;
@@ -945,6 +946,12 @@ a.about-co .about-co-icon {
     .about-cols {
         grid-template-columns: 1fr;
     }
+    /* Stacked above the prose, the timeline is a long list to scroll past
+       before the real content - and the prose tells the same story - so the
+       single-column layout drops it. */
+    .about-timeline {
+        display: none;
+    }
     /* Hobby cards collapse to a single stacked column. */
     .hobby-grid {
         grid-template-columns: 1fr;
@@ -952,5 +959,16 @@ a.about-co .about-co-icon {
     /* Touch users swipe; the arrows are desktop-only. */
     .gallery-nav {
         display: none;
+    }
+}
+
+/* The wide end of the phone layout (the open iPhone Duo) has room for the
+   hobby cards two to a row again. The text stays at the single-column cap;
+   the grid breaks out of it to 16px from the screen edge (the small-phone
+   gutter) so the cards get the full width, like the desktop bleed above. */
+@media (min-width: 600px) and (max-width: 720px) {
+    .hobby-grid {
+        grid-template-columns: repeat(2, 1fr);
+        margin-inline: calc((100% - (100vw - 32px)) / 2);
     }
 }
