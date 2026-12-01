@@ -42,6 +42,10 @@
        the content column, and clearly wider than --text-measure so the hero reads
        as a deliberate break-out rather than a near-miss on the text edges. */
     --media-width: 840px;
+    /* Post hero corner radius. Where corner-shape works, a larger radius reads
+       as the same corner as the round 30px fallback: 45px, by eye. The body
+       text insets by it on mid-width screens (see the article section rule). */
+    --hero-radius: 30px;
     --font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
     --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 }
@@ -308,15 +312,13 @@ article img.hero {
     /* display:block / height:auto come from the base `article img` rule. */
     width: 100%;
     object-fit: cover;
-    border-radius: 30px;
+    border-radius: var(--hero-radius);
     corner-shape: squircle;
 }
 
-/* Where corner-shape works, a larger radius to read as the same corner as the
-   round 30px fallback: 45px, by eye. */
 @supports (corner-shape: squircle) {
-    article img.hero {
-        border-radius: 45px;
+    :root {
+        --hero-radius: 45px;
     }
 }
 
@@ -1467,6 +1469,18 @@ article > section:not(.post-comments),
 article > .post-links {
     max-width: var(--text-measure);
     margin-inline: auto;
+}
+
+/* Mid-width screens (the open iPhone Duo, iPad mini portrait, iPad split view):
+   the hero fills the column, so the full measure would put the text edge-to-edge
+   with it - long lines for a handheld. Inset the text by the hero's corner
+   radius so its edges line up with where the rounded corners end. Wider windows
+   already clear this; phones keep text and hero the same width. */
+@media (min-width: 600px) and (max-width: 1000px) {
+    article > section:not(.post-comments),
+    article > .post-links {
+        max-width: min(var(--text-measure), 100% - 2 * var(--hero-radius));
+    }
 }
 
 /* Heroes fill a --media-width-wide box at their natural aspect ratio, centred;
