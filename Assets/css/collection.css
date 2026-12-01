@@ -363,6 +363,15 @@ body:has(.collection-detail) {
     }
 }
 
+/* The wide end of the phone layout (the open iPhone Duo) also fits two cards a
+   row; the shared .wide-grid (site.css) breaks the grid out to the full width. */
+@media (min-width: 600px) and (max-width: 720px) {
+    .collection-grid {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 18px;
+    }
+}
+
 /* Wide tier → 3 columns. Threshold == the container's 3-col cap (1650px), so
    3 columns only appear once there's room for full-size cards - never shrunk.
    Below 1650px it's 2 columns shrinking fluidly down to the mobile 1-col break;
