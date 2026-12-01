@@ -946,6 +946,12 @@ a.about-co .about-co-icon {
     .about-cols {
         grid-template-columns: 1fr;
     }
+    /* Stacked above the prose, the timeline is a long list to scroll past
+       before the real content - and the prose tells the same story - so the
+       single-column layout drops it. */
+    .about-timeline {
+        display: none;
+    }
     /* Hobby cards collapse to a single stacked column. */
     .hobby-grid {
         grid-template-columns: 1fr;
