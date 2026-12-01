@@ -149,7 +149,8 @@ a.about-co .about-co-icon {
     gap: 1.5em;
     align-items: center;
     margin: 0 0 4em;
-    font-size: 16.5pt;
+    /* The intro reads a step above the page text. */
+    font-size: 1.1em;
     color: var(--text);
 }
 
@@ -927,9 +928,9 @@ a.about-co .about-co-icon {
         grid-template-columns: 1fr;
         gap: 1.25em;
         margin-bottom: 2.5em;
-        /* Drop the oversized intro base (16.5pt) so the title/tagline/body
-           scale down proportionally on a phone. */
-        font-size: 16px;
+        /* Drop the larger intro step so the title/tagline/body scale down
+           proportionally on a phone. */
+        font-size: 1em;
     }
     .about-intro .page-title {
         font-size: 2.1em;
