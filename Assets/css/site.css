@@ -1023,6 +1023,55 @@ body > header::before {
     border: 0;
 }
 
+/* ---------- Shared components ----------
+   One definition each for pieces several pages use. Page stylesheets keep only
+   their layout (width, margins, placement) and any deliberate variant. */
+
+/* Search field (Archive, Talks, the 404 page): a pill with a magnifying glass
+   inside its left edge. Markup: .search-field > svg.search-field-icon +
+   input.search-field-input. A plain pill: a squircle at a 999px radius
+   flattens into a rectangle. */
+.search-field {
+    position: relative;
+}
+
+.search-field-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--text-tertiary);
+    pointer-events: none;
+}
+
+.search-field-input {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 12px 18px 12px 46px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-secondary);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9em;
+    /* A long query ends with an ellipsis when the field isn't focused. */
+    text-overflow: ellipsis;
+}
+
+.search-field-input::placeholder {
+    color: var(--text-tertiary);
+}
+
+/* Focus ring in the text colour (white in dark mode, black in light) - red
+   read as an error state. */
+.search-field-input:focus {
+    outline: none;
+    border-color: var(--text);
+}
+
 /* Tablet band: page content stays at the 18px base. The body drops to 17px
    here (next rule) only so the full nav fits above the hamburger breakpoint;
    letting the reading text shrink too left tablet with the smallest type above

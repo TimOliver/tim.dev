@@ -80,9 +80,9 @@ extension TalksRenderer {
         // Controls: search + topic/year filters. They inline onto one row at
         // max width and stack (search on its own line) when shrunk.
         s += #"<div class="talks-controls">"#
-        s += #"<div class="talks-search-wrap">"#
-        s += CollectionRenderer.searchIcon(className: "talks-search-icon")
-        s += #"<input type="search" class="talks-search" aria-label="Search talks" placeholder="Search talks by title, event, or topic…">"#
+        s += #"<div class="search-field talks-search-wrap">"#
+        s += CollectionRenderer.searchIcon()
+        s += #"<input type="search" class="search-field-input talks-search" aria-label="Search talks" placeholder="Search talks by title, event, or topic…">"#
         s += "</div>"
 
         // Topic filter row: an always-present "All" chip, then one chip per

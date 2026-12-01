@@ -92,43 +92,9 @@
     margin: 0 0 1.25em;
 }
 
+/* The field itself is the shared .search-field (site.css). */
 .talks-search-wrap {
-    position: relative;
     flex: 1 1 100%;
-}
-
-/* Magnifying-glass icon, vertically centred at the left of the capsule. */
-.talks-search-icon {
-    position: absolute;
-    left: 1.2em;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 1.05em;
-    height: 1.05em;
-    color: var(--text-tertiary);
-    pointer-events: none;
-}
-
-.talks-search {
-    width: 100%;
-    padding: 0.85em 1.3em 0.85em 2.9em;
-    font: inherit;
-    color: var(--text);
-    background: var(--bg-secondary);
-    border: 1px solid var(--border);
-    /* A plain pill: a squircle at a 999px radius flattens into a rectangle. */
-    border-radius: 999px;
-    /* A long query ends with an ellipsis when the field isn't focused. */
-    text-overflow: ellipsis;
-}
-
-.talks-search::placeholder { color: var(--text-tertiary); }
-
-/* Focus ring in the text colour (white in dark mode, black in light) - the
-   red read as an error state. */
-.talks-search:focus {
-    outline: none;
-    border-color: var(--text);
 }
 
 /* ----- Filter groups (Topic / Year) ----- */

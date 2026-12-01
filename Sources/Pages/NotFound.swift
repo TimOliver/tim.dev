@@ -29,11 +29,9 @@ struct NotFound: ErrorPage {
         <h1 class="page-title">Well, this is awkward.</h1>\
         <p class="page-subtitle">This page doesn’t exist. It may have moved when the site \
         did, or maybe it never existed at all.</p>\
-        <form class="not-found-search" action="/archive/" method="get" role="search">\
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" \
-        stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle>\
-        <line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>\
-        <input type="search" name="q" placeholder="Search posts by title…" \
+        <form class="search-field not-found-search" action="/archive/" method="get" role="search">\
+        \(CollectionRenderer.searchIcon())\
+        <input class="search-field-input" type="search" name="q" placeholder="Search posts by title…" \
         aria-label="Search posts by title">\
         </form>\
         <p class="not-found-home">Or head back <a href="/">home</a>.</p>\

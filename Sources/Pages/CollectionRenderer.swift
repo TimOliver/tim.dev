@@ -203,12 +203,12 @@ enum CollectionRenderer {
         return s
     }
 
-    /// The magnifier icon inside a search-field wrap; `className` scopes it to
-    /// the page's own CSS (.archive-search-icon / .talks-search-icon).
-    static func searchIcon(className: String) -> String {
+    /// The magnifier icon inside a `.search-field` (styled by the shared
+    /// .search-field-icon rule in site.css).
+    static func searchIcon() -> String {
 
         // Inline SVG (no external request); purely decorative, so aria-hidden.
-        #"<svg class="\#(className)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>"#
+        #"<svg class="search-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>"#
     }
 
     /// The fixed back-to-top button (fades in on scroll - wired by site.js,
