@@ -36,12 +36,23 @@
        container, comment dividers and footer separator all sit at one content
        width; plus the readable measure article body copy centres within. */
     --container-pad: 35px;
-    /* ~75 characters a line of 18px SF Pro Text (740px was ~87). */
-    --text-measure: 640px;
+    /* Type scale for page content: --text-size is the reading size every page's
+       <main> uses (posts, About, the collection pages, info pages, comments), and
+       the sizes inside it are em-based, so the whole page follows it. 20px on
+       desktop and tablet (18px felt small on a 13" MacBook Air), stepping down
+       below the 720px phone breakpoint (see the overrides there). Header and
+       footer sit outside <main> on the body's own UI size. */
+    --text-size: 20px;
+    /* Reading measure: ~72 characters a line of 20px SF Pro Text. */
+    --text-measure: 680px;
     /* Width for post hero images (and the Twitch live card) - a touch narrower than
        the content column, and clearly wider than --text-measure so the hero reads
        as a deliberate break-out rather than a near-miss on the text edges. */
     --media-width: 840px;
+    /* Post hero corner radius. Where corner-shape works, a larger radius reads
+       as the same corner as the round 30px fallback: 45px, by eye. The body
+       text insets by it on mid-width screens (see the article section rule). */
+    --hero-radius: 30px;
     --font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
     --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 }
@@ -139,6 +150,11 @@ body {
     overflow-wrap: break-word;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+}
+
+/* Page content reads at the --text-size token (see :root). */
+main {
+    font-size: var(--text-size);
 }
 
 /* The native search-clear (×) button is a fixed dark glyph; invert it in dark
@@ -308,15 +324,13 @@ article img.hero {
     /* display:block / height:auto come from the base `article img` rule. */
     width: 100%;
     object-fit: cover;
-    border-radius: 30px;
+    border-radius: var(--hero-radius);
     corner-shape: squircle;
 }
 
-/* Where corner-shape works, a larger radius to read as the same corner as the
-   round 30px fallback: 45px, by eye. */
 @supports (corner-shape: squircle) {
-    article img.hero {
-        border-radius: 45px;
+    :root {
+        --hero-radius: 45px;
     }
 }
 
@@ -1126,15 +1140,9 @@ body > header::before {
     }
 }
 
-/* Tablet band: page content stays at the 18px base. The body drops to 17px
-   here (next rule) only so the full nav fits above the hamburger breakpoint;
-   letting the reading text shrink too left tablet with the smallest type above
-   phone size inside the same measure as desktop - too many characters a
-   line. Header and footer sit outside <main>, so they keep the 17px. */
+/* Tablet band. (Page content keeps --text-size; only the body/header UI size
+   drops to 17px, below, so the full nav fits above the hamburger breakpoint.) */
 @media (min-width: 720.02px) and (max-width: 1000px) {
-    main {
-        font-size: 18px;
-    }
     /* Match the header's 24px inner padding (max-width 1000px below), so
        content lines up with the logo - e.g. iPhone landscape and iPad. */
     :root {
@@ -1185,6 +1193,12 @@ body > header::before {
        over - a touch under the 17px tablet size for the narrow column. */
     body {
         font-size: 16px;
+    }
+
+    /* Page content: 18px in the wide end of the phone layout (the open iPhone
+       Duo, ~685pt, is far wider than a phone); 16px on phones proper, below. */
+    :root {
+        --text-size: 18px;
     }
 
     body > header::before {
@@ -1469,6 +1483,18 @@ article > .post-links {
     margin-inline: auto;
 }
 
+/* Mid-width screens (the open iPhone Duo, iPad mini portrait, iPad split view):
+   the hero fills the column, so the full measure would put the text edge-to-edge
+   with it - long lines for a handheld. Inset the text by the hero's corner
+   radius so its edges line up with where the rounded corners end. Wider windows
+   already clear this; phones keep text and hero the same width. */
+@media (min-width: 600px) and (max-width: 1000px) {
+    article > section:not(.post-comments),
+    article > .post-links {
+        max-width: min(var(--text-measure), 100% - 2 * var(--hero-radius));
+    }
+}
+
 /* Heroes fill a --media-width-wide box at their natural aspect ratio, centred;
    height is capped by the base `article img` max-height (650px), which object-fit
    crops only when a tall/square source would overshoot. Body text stays narrower. */
@@ -1720,9 +1746,19 @@ footer .container {
     }
 }
 
+/* Phones proper: page content at the phone UI size. */
+@media (max-width: 599.98px) {
+    :root {
+        --text-size: 16px;
+    }
+}
+
 @media (max-width: 374.98px) {
     body {
         font-size: 15.5px;
+    }
+    :root {
+        --text-size: 15.5px;
     }
 
     body > header {

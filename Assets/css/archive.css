@@ -55,10 +55,10 @@ body:has(.archive) {
     padding: 5px 0;
 }
 
-/* Archive post-title links sit a touch larger than the body to fill the wider
-   column. */
+/* Archive post-title links sit a step larger than the page text to fill the
+   wider column. */
 .archive-row .text-link {
-    font-size: 17pt;
+    font-size: 1.1em;
 }
 
 .archive-date {
