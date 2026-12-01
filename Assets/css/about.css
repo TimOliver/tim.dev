@@ -920,9 +920,10 @@ a.about-co .about-co-icon {
 }
 
 @media (max-width: 720px) {
-    /* The 48px desktop gutter above would otherwise carry down to phones. */
+    /* The 48px desktop gutter above would otherwise carry down to phones: 16px,
+       easing out to the site's 32px at the wide end of the phone layout. */
     body:has(.about) {
-        --container-pad: 16px;
+        --container-pad: clamp(16px, 5vw - 4px, 32px);
     }
     .about-intro {
         grid-template-columns: 1fr;

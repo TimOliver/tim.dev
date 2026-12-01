@@ -1382,7 +1382,14 @@ body > header::before {
     }
 
     :root {
-        --container-pad: 20px;
+        /* One column in the phone layout caps at --single-column-width (see
+           .container): a phone never reaches it, but the open iPhone Duo
+           (~685pt) would otherwise run text and images edge to edge. */
+        --single-column-width: 560px;
+        /* 20px on phones, easing out to 32px across the wide end of the phone
+           layout (480-720px, e.g. the open iPhone Duo) so content there isn't
+           edge to edge. Small phones are untouched (the 389px tier drops to 16px). */
+        --container-pad: clamp(20px, 5vw - 4px, 32px);
     }
 
     h1 {
@@ -1643,6 +1650,14 @@ footer {
     color: var(--text-secondary);
     font-weight: 500;
     font-size: 0.78em;
+}
+
+/* Phone layout: the column caps at --single-column-width, centred (the footer
+   follows, so it stays aligned). */
+@media (max-width: 720px) {
+    .container {
+        max-width: calc(var(--single-column-width) + 2 * var(--container-pad));
+    }
 }
 
 footer .container {
