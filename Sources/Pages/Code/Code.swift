@@ -60,7 +60,7 @@ extension CodeRenderer {
         s += #"<p class="page-subtitle">A collection of some of the open source projects I've written, maintained or contributed to, and occasionally broken.</p>"#
 
         // The responsive card grid; one anchor card per repo follows.
-        s += #"<div class="collection-grid">"#
+        s += #"<div class="collection-grid wide-grid">"#
         for repo in repos {
 
             // The whole card is a link to the repo's detail page (path escaped

@@ -1127,6 +1127,17 @@ body > header::before {
     text-decoration-color: currentColor;
 }
 
+/* Wide grid (About's hobby cards, the Apps/Code/Talks card grids): at the wide
+   end of the phone layout (the open iPhone Duo) these go two to a row, and
+   break out of the single-column cap to 16px from the screen edge so the cards
+   get the full width while the text keeps its reading width. Each page sets
+   its own column count there. */
+@media (min-width: 600px) and (max-width: 720px) {
+    .wide-grid {
+        margin-inline: calc((100% - (100vw - 32px)) / 2);
+    }
+}
+
 /* Big section heading: About and Art sections, Archive years. */
 .section-heading {
     font-size: 2.2em;
@@ -1191,6 +1202,20 @@ body > header::before {
     .theme-toggle {
         padding: 0 12px;
         margin: 0 -12px;
+    }
+}
+
+/* Full nav (above the phone layout): the logo-to-About gap joins the links'
+   even spread instead of being its own fixed gap, which drifted from the
+   gaps between the links (e.g. 30px against 53px at 1000px). A zero-width
+   first item in the space-between row puts one more equal gap before
+   About. */
+@media (min-width: 720.02px) {
+    #header-content {
+        column-gap: 0;
+    }
+    #menu::before {
+        content: "";
     }
 }
 

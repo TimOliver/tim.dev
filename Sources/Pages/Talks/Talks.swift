@@ -116,7 +116,7 @@ extension TalksRenderer {
 
         // Grid - every talk. The featured one is also a card, but hidden until
         // filtering (see `talks-card--featured`).
-        s += #"<div class="collection-grid talks-grid">"#
+        s += #"<div class="collection-grid talks-grid wide-grid">"#
         for talk in talks {
             // Per-card filter/search hooks read by site.js: `data-topics` is the
             // space-joined list of topic IDs (see `topicID`); `data-search`

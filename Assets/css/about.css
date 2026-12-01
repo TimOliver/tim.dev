@@ -551,7 +551,14 @@ a.about-co .about-co-icon {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 18px;
-    margin-inline: calc(var(--hobby-bleed) * -1);
+}
+
+/* (The bleed is 0 below 1200px anyway; scoping it above the phone layout
+   leaves the margin to the shared .wide-grid there.) */
+@media (min-width: 720.02px) {
+    .hobby-grid {
+        margin-inline: calc(var(--hobby-bleed) * -1);
+    }
 }
 
 /* Full desktop: the six hobbies sit three to a row (two rows), each card a
@@ -963,12 +970,10 @@ a.about-co .about-co-icon {
 }
 
 /* The wide end of the phone layout (the open iPhone Duo) has room for the
-   hobby cards two to a row again. The text stays at the single-column cap;
-   the grid breaks out of it to 16px from the screen edge (the small-phone
-   gutter) so the cards get the full width, like the desktop bleed above. */
+   hobby cards two to a row again; the shared .wide-grid (site.css) breaks the
+   grid out to the full width. */
 @media (min-width: 600px) and (max-width: 720px) {
     .hobby-grid {
         grid-template-columns: repeat(2, 1fr);
-        margin-inline: calc((100% - (100vw - 32px)) / 2);
     }
 }

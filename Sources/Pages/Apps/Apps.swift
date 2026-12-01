@@ -65,7 +65,7 @@ extension AppRenderer {
         var s = #"<div class="collection quiet-links">"#
         s += #"<h1 class="page-title">Apps</h1>"#
         s += #"<p class="page-subtitle">I've been crafting software for over two decades. Here are some of the apps I've helped bring to life.</p>"#
-        s += #"<div class="collection-grid">"#
+        s += #"<div class="collection-grid wide-grid">"#
 
         for app in apps {
 
