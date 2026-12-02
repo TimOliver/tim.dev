@@ -38,13 +38,13 @@
     --container-pad: 35px;
     /* Type scale for page content: --text-size is the reading size every page's
        <main> uses (posts, About, the collection pages, info pages, comments), and
-       the sizes inside it are em-based, so the whole page follows it. 20px on
+       the sizes inside it are em-based, so the whole page follows it. 19px on
        desktop (18px felt small on a 13" MacBook Air), 18px on tablets (held
        closer, with physically larger points) and 16px on phones; see the
        overrides at those breakpoints. Header and
        footer sit outside <main> on the body's own UI size. */
-    --text-size: 20px;
-    /* Reading measure: ~72 characters a line of 20px SF Pro Text. */
+    --text-size: 19px;
+    /* Reading measure: ~75 characters a line of 19px SF Pro Text. */
     --text-measure: 680px;
     /* Width for post hero images (and the Twitch live card) - a touch narrower than
        the content column, and clearly wider than --text-measure so the hero reads
@@ -279,21 +279,6 @@ article + article::before {
     }
     article {
         --post-header-gap: 1.5rem;
-    }
-}
-
-/* Article header type scale - exactly three tiers: desktop (base) / tablet / phone.
-   This is the TABLET tier (<=1000px); the phone tier (<=720px, further down) wins
-   below 720. Base desktop sizes: title 2.4em (h1), date 1.25em, subtitle 1.5em. */
-@media (max-width: 1000px) {
-    .title {
-        font-size: 2.2em;
-    }
-    article .date {
-        font-size: 1.15em;
-    }
-    article .subtitle {
-        font-size: 1.4em;
     }
 }
 
@@ -1427,18 +1412,10 @@ body > header::before {
         font-size: 2.0em;
     }
 
-    /* Article header type scale - PHONE tier (<=720px). */
-    .title {
-        font-size: 1.9em;
-    }
-
+    /* Article header: date and subtitle keep their base em sizes and follow
+       --text-size down; the title's phone size is with the feed title rules. */
     article .subtitle {
-        font-size: 1.35em;
         margin-top: 0.15rem;
-    }
-
-    article .date {
-        font-size: 1.05em;
     }
 }
 
@@ -1542,6 +1519,9 @@ article > img.hero {
 }
 
 .title {
+    /* Article header scale, in ems of --text-size so it follows the tiers:
+       title 2.3em, subtitle 1.3em, date 1.05em. Phones tighten the title only. */
+    font-size: 2.3em;
     text-align: center;
     text-wrap: balance;
     margin: 0;
@@ -1552,19 +1532,21 @@ article > img.hero {
 
 .date {
     display: block;
+    /* Same grey as the subtitle; the two are told apart by weight (plain date,
+       semibold subtitle, as apple.com pairs a plain eyebrow with a semibold
+       tagline) and size. */
     color: var(--text-secondary);
-    /* Deliberately large - the date is part of the title block's look, not a
-       small label. Tried at ~17px (2026-09) and reverted. */
-    font-size: 1.25em;
-    font-weight: 500;
+    font-size: 1.05em;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
     text-align: center;
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.35rem;
     line-height: 100%;
 }
 
 .subtitle {
-    font-weight: 500;
-    font-size: 1.5em;
+    font-weight: 600;
+    font-size: 1.3em;
     margin: 0.1rem auto 0;
     text-align: center;
     text-wrap: balance;
@@ -2148,6 +2130,9 @@ footer .container {
 @media (max-width: 720px) {
     .title {
         padding: 0;
+        /* Phone tier of the article header: only the title tightens. Lives
+           here, after the base .title rule, so it wins. */
+        font-size: 1.9em;
     }
     .post-title-link:hover .title,
     .post-title-link:focus-visible .title {
