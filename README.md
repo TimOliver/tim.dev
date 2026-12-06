@@ -51,7 +51,9 @@ This included using Claude Code and OpenAI's Codex to write much of the HTML, CS
 
 I also occasionally had the agents write placeholder text, and suggest edits while I wrote the final copy. Ultimately, every word on this site was chosen by me.
 
-When designing this site, I used Claude Design to generate various prototypes of each page, so I could experiment with the placement and alignment of UI elements. I would then rework those prototypes into the site's design system.
+When designing this site, I originally designed the look and layout myself using Pixelmator Pro. I then built that design into a basic HTML/CSS skeleton, which I then used as a design system for Claude Code and Claude Design.
+
+I subsequently used Claude Design to generate various prototypes of each page in line with my design system, so I could experiment with the placement and alignment of UI elements. The designs never perfectly aligned with my design system, so I spent a lot of time after the fact manually tweaking styles and spacing until everything felt perfect.
 
 Commits that were made by an agent have been marked with a 'Co-Authored-By' trailer. This is enforced at the AGENTS.md level.
 
