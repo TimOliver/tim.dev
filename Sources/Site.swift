@@ -66,6 +66,7 @@ struct IgniteWebsite {
     /// uses a feature without its loader, so this can't over-strip silently.
     static func stripUnusedLoaders() throws {
         let loaders: [(marker: String, tags: [String])] = [
+            ("gallery-scroller", [#"<script src="/js/embla-carousel.umd.js"></script>"#]),
             ("data-lightbox", [#"<link href="/css/lightbox3.css" rel="stylesheet" />"#,
                                #"<script src="/js/lightbox3.umd.js"></script>"#]),
             ("<lite-youtube", [#"<link href="/css/lite-yt-embed.css" rel="stylesheet" />"#,

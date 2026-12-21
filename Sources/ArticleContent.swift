@@ -9,6 +9,15 @@ enum ArticleContent {
     static func normalizedHTML(_ html: String, forFeed: Bool = false) -> String {
         outsideCode(html) { fragment in
             var out = InstagramEmbed.transform(fragment, forFeed: forFeed)
+            // Only a standalone URL or Markdown autolink requests a card.
+            // Leave inline links and posts without a local snapshot alone.
+            if out.contains("threads.com/") {
+                out = replace(out, #"<p>(?:<a href="(https://www\.threads\.com/[^"<> ]+)">\1</a>|(https://www\.threads\.com/[^<>\s]+))</p>"#) { match, text in
+                    let index = match.range(at: 1).location == NSNotFound ? 2 : 1
+                    let url = text.substring(with: match.range(at: index))
+                    return ThreadsEmbed.card(for: url, forFeed: forFeed) ?? text.substring(with: match.range)
+                }
+            }
             // WordPress-era posts embed YouTube as a raw iframe, which loads
             // the whole player (and YouTube's cookies) as soon as it scrolls
             // near the viewport. Pages get the same click-to-play facade as

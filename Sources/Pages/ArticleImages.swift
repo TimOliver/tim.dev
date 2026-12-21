@@ -35,8 +35,13 @@ enum ArticleImages {
                 if ancestors.contains(where: { ["noscript", "template"].contains($0.tagName()) }) {
                     continue
                 }
-                // Social embed cards carry their own avatar markup.
+                // Static cards can specify a display size and leave responsive
+                // candidates to the page pass. RSS keeps just the original src.
                 if ancestors.contains(where: { $0.hasClass("embed_social") }) {
+                    if image.hasAttr("sizes"), !image.hasAttr("srcset"),
+                       let entry = metadata(for: try image.attr("src")) {
+                        try image.attr("srcset", entry.srcset)
+                    }
                     continue
                 }
                 let source = try image.attr("src")

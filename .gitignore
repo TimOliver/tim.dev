@@ -113,6 +113,8 @@ __pycache__/
 /CLAUDE.local.md
 # `site media`: which source bytes each variant was made from
 /.media-cache.json
+# Local copy of the original downloads. Only stripped media belongs in Assets.
+/Threads-archive/
 
 # Python virtualenv (from before the tools moved to Swift)
 .venv/

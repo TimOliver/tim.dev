@@ -251,9 +251,8 @@ struct MainLayout: Layout {
             if wantsLiteYouTube {
                 Script(file: "/js/lite-yt-embed.js")
             }
-            if section == "about" {
-                // Gallery scroller carousel - the About page is its only user;
-                // site.js's init early-exits everywhere else.
+            if section == "about" || hasArticleContent {
+                // Article pages without galleries drop this in stripUnusedLoaders.
                 Script(file: "/js/embla-carousel.umd.js")
             }
             if isHome {

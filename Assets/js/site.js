@@ -447,8 +447,10 @@ function bindPopover(wrap, trigger, popover, onTriggerClick) {
             return -(parseFloat(getComputedStyle(viewport).marginLeft) || 0);
         }
         var embla = EmblaCarousel(viewport, { align: startInset, containScroll: 'trimSnaps' });
+        viewport.classList.add('is-initialised');
 
         function update() {
+            viewport.classList.toggle('is-scrollable', embla.canScrollPrev() || embla.canScrollNext());
             if (prev) prev.disabled = !embla.canScrollPrev();
             if (next) next.disabled = !embla.canScrollNext();
         }

@@ -355,6 +355,10 @@ CLAUDE.local.md                gitignored private ops notes (server, hostnames) 
   Instagram embed needs an entry there (without one it renders a bare link card and the build
   logs a warning). Avatars live in
   `Assets/img/site/avatars/<handle>`.
+- Threads cards use snapshots in `threads-posts.json` and stripped images in
+  `Assets/img/posts/threads/<shortcode>/`. Put the saved share URL or canonical URL
+  in its own Markdown paragraph. Inline links stay links. Replies render separately,
+  and multi-photo cards share the About gallery's Embla loader. Builds never fetch Threads.
 - **Store badges** (`Assets/img/portfolio/<name>-badge-light.svg` / `-dark.svg`) are pre-coloured
   pairs emitted as two `<img>`s; collection.css shows the one matching `data-color-scheme`. Edit
   both files together. Path coordinates are kept to 2 decimals (invisible even at 6x).

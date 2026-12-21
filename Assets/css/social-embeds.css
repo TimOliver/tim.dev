@@ -1,29 +1,107 @@
 /* Social embed cards - static, build-time facades for quoting Mastodon /
-   Twitter / Bluesky posts inside article content. No platform script loads. Migrated tweets use the twitter
+   Twitter / Bluesky / Instagram / Threads posts inside article content. No platform script loads. Migrated tweets use the twitter
    variant; avatars live in /img/site/avatars/. Loaded (with the
    social-logos.svg preload) only on pages that contain a card - see
    Site.stripUnusedLoaders. */
 
 article .embed_social {
+    --embed-inset: 24px;
+    --card-radius: 22px;
+    --media-radius: 8px;
+    --carousel-radius: 16px;
     --accent: var(--link);
     --embed-bg: var(--bg-secondary);
     --embed-border: var(--border);
     --embed-text: var(--text);
     --embed-text-secondary: var(--text-secondary);
     background: var(--embed-bg);
-    border-radius: 22px;
+    border-radius: var(--card-radius);
     corner-shape: squircle;
     border: 1px solid var(--embed-border);
     min-width: 270px;
     max-width: 600px;
-    padding: 20px 24px;
+    padding: 20px var(--embed-inset);
     /* Top margin for cards that follow bare text (migrated posts often have
        text outside a <p>); after a paragraph the margins collapse. */
     margin: 1.25em auto 1.75em;
 }
 
+/* Squircles need a larger radius to look as rounded as circular corners. */
+@supports (corner-shape: squircle) {
+    article .embed_social {
+        --card-radius: 44px;
+        --media-radius: 16px;
+        --carousel-radius: 32px;
+    }
+}
+
 article .embed_social::before {
     content: none;
+}
+
+article .embed_social[data-platform="threads"] {
+    --accent: var(--text);
+    --embed-bg: var(--bg);
+    --embed-border: var(--border-secondary);
+    min-width: 0;
+}
+
+/* Clip at the card border. As on About, Embla uses the negative margin
+   for its snap offset. Native scrolling works until Embla takes over. */
+.embed_social .gallery-scroller {
+    container-type: inline-size;
+    margin-inline: calc(-1 * var(--embed-inset));
+    overflow-x: auto;
+    scroll-padding-inline: var(--embed-inset);
+    scroll-snap-type: x proximity;
+}
+
+.embed_social .gallery-scroller.is-initialised {
+    overflow: hidden;
+    scroll-snap-type: none;
+    touch-action: pan-y pinch-zoom;
+}
+
+/* Photo links normally get a pointer. Keep the drag cue across gaps too. */
+.embed_social .gallery-scroller.is-scrollable {
+    cursor: grab;
+}
+
+.embed_social .gallery-scroller.is-scrollable:active {
+    cursor: grabbing;
+}
+
+.embed_social .gallery-scroller.is-scrollable a {
+    cursor: inherit;
+}
+
+.embed_social .media.gallery-track {
+    --slide-gap: 8px;
+    display: flex;
+    gap: var(--slide-gap);
+    padding-left: var(--embed-inset);
+}
+
+/* Embla measures through the last slide, excluding trailing padding. */
+.embed_social .gallery-edge {
+    flex: 0 0 calc(var(--embed-inset) - var(--slide-gap));
+}
+
+.embed_social .media.gallery-track a {
+    flex: none;
+    scroll-snap-align: start;
+    -webkit-user-drag: none;
+}
+
+.embed_social .media.gallery-track img {
+    -webkit-user-drag: none;
+    -webkit-user-select: none;
+    user-select: none;
+    /* Leave a glimpse of the next slide even for 4:3 iPad screenshots. */
+    height: min(320px, 60cqw);
+    width: auto;
+    max-width: none;
+    border-radius: var(--carousel-radius);
 }
 
 article .embed_social[data-platform="mastodon"] {
@@ -100,13 +178,14 @@ article .embed_social[data-platform="instagram"] {
 .embed_social .avatar {
     width: 46px;
     height: 46px;
-    border-radius: 8px;
+    border-radius: var(--media-radius);
     corner-shape: squircle;
     margin: 0;
     display: block;
 }
 
 .embed_social[data-platform="twitter"] .avatar,
+.embed_social[data-platform="threads"] .avatar,
 .embed_social[data-platform="instagram"] .avatar,
 .embed_social[data-platform="bluesky"] .avatar {
     border-radius: 50%;
@@ -156,6 +235,7 @@ article .embed_social[data-platform="instagram"] {
 /* The bird and the Instagram camera are solid glyphs that read heavier than
    the other logos. */
 .embed_social[data-platform="twitter"] .embed_logo,
+.embed_social[data-platform="threads"] .embed_logo,
 .embed_social[data-platform="instagram"] .embed_logo {
     width: 30px;
     justify-self: end;
@@ -164,6 +244,20 @@ article .embed_social[data-platform="instagram"] {
        sides). */
     align-self: start;
     margin-top: 2px;
+}
+
+.embed_social .reply-context {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: var(--embed-text-secondary);
+}
+
+.embed_social .reply-context a {
+    color: inherit;
+}
+
+.embed_social[data-platform="threads"] .text a {
+    font-weight: 600;
 }
 
 .embed_social .text {
@@ -219,7 +313,7 @@ article .embed_social[data-platform="instagram"] {
     width: 100%;
     height: auto;
     max-height: none;
-    border-radius: 8px;
+    border-radius: var(--media-radius);
     corner-shape: squircle;
     margin: 0;
 }
@@ -231,7 +325,7 @@ article .embed_social[data-platform="instagram"] {
     align-items: center;
     justify-content: center;
     aspect-ratio: 1;
-    border-radius: 8px;
+    border-radius: var(--media-radius);
     corner-shape: squircle;
     background: var(--bg-secondary);
     color: var(--text-secondary);
