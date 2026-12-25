@@ -1532,12 +1532,11 @@ article > img.hero {
 
 .date {
     display: block;
-    /* Same grey as the subtitle; the two are told apart by weight (plain date,
-       semibold subtitle, as apple.com pairs a plain eyebrow with a semibold
-       tagline) and size. */
+    /* Same grey as the subtitle; the two are told apart by weight (medium date,
+       semibold subtitle) and size. */
     color: var(--text-secondary);
     font-size: 1.05em;
-    font-weight: 400;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
     text-align: center;
     margin-bottom: 0.35rem;
