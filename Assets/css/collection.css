@@ -224,6 +224,12 @@ body:has(.collection-detail) {
     margin-bottom: 2.5em;
 }
 
+@supports (corner-shape: squircle) {
+    .collection-detail-shot {
+        border-radius: 36px;
+    }
+}
+
 /* Sidebar links list (text links with a trailing arrow). */
 .collection-links {
     list-style: none;
@@ -412,8 +418,8 @@ body:has(.collection-detail) {
 .section-chip,
 .talks-filter {
     padding: 4px 14px;
+    /* Plain round: a squircle flattens a pill's ends. */
     border-radius: 999px;
-    corner-shape: squircle;
     border: 1px solid var(--border);
     font-size: 0.85em;
     color: var(--text);

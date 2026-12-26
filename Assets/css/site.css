@@ -294,6 +294,15 @@ article img {
     margin: 0 auto 1.75em;
 }
 
+/* Where corner-shape works: a squircle needs roughly twice the radius of a round
+   corner to look as rounded (1.84x cuts off the same amount), so every squircle
+   on the site pairs its round fallback with a larger radius like this. */
+@supports (corner-shape: squircle) {
+    article img {
+        border-radius: 30px;
+    }
+}
+
 /* Reserve responsive inline-image space before loading, while preserving the
    existing portrait height cap. The media renderer supplies these dimensions. */
 article img.post-image {
@@ -355,6 +364,12 @@ article img.hero {
     overflow: hidden;
 }
 
+@supports (corner-shape: squircle) {
+    .post-gallery a {
+        border-radius: 30px;
+    }
+}
+
 /* Neutralise the standalone `article img` chrome - the anchor carries the
    border/rounding, and the thumb crops to a uniform 4:3 cell. */
 .post-gallery img,
@@ -383,6 +398,25 @@ article img.hero {
     .post-gallery a:hover img {
         transition: none;
         transform: none;
+    }
+}
+
+/* The lightbox image is a squircle like the thumbnails it grows from, so the
+   corner doesn't change shape as it opens. (lightbox3.css loads after this
+   sheet, hence `body`.) */
+@supports (corner-shape: squircle) {
+    body .lightbox3-overlay {
+        --lb-image-border-radius: 45px;
+    }
+
+    .lightbox3-image {
+        corner-shape: squircle;
+    }
+
+    @media (max-width: 600px) {
+        body .lightbox3-overlay {
+            --lb-image-border-radius: 30px;
+        }
     }
 }
 
@@ -418,6 +452,13 @@ article iframe[src*="youtube"] {
     border: 0;
     border-radius: 15px;
     corner-shape: squircle;
+}
+
+@supports (corner-shape: squircle) {
+    article lite-youtube,
+    article iframe[src*="youtube"] {
+        border-radius: 30px;
+    }
 }
 
 /* iPhone-class landscape: cap media so it doesn't overflow the viewport */
@@ -910,6 +951,21 @@ body > header::before {
 
 #menu .rss-popover .rss-featured:hover {
     background: var(--control-hover);
+}
+
+/* Where corner-shape works, a softer 40px corner. The rows sit 11px in
+   (padding plus border), and 20px keeps that gap even around the corner:
+   subtracting (29px) only works for round corners, and would flatten the
+   ends of the 48px rows. */
+@supports (corner-shape: squircle) {
+    .theme-popover {
+        border-radius: 40px;
+    }
+
+    .theme-option,
+    #menu .rss-popover .rss-featured {
+        border-radius: 20px;
+    }
 }
 
 /* The one deliberate non-monochrome element: the classic RSS logo tile
@@ -1606,6 +1662,12 @@ article pre {
     tab-size: 4;
 }
 
+@supports (corner-shape: squircle) {
+    article pre {
+        border-radius: 24px;
+    }
+}
+
 article pre code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -2100,6 +2162,12 @@ footer .container {
                 transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
+@supports (corner-shape: squircle) {
+    .post-title-link .title {
+        border-radius: 0.6em;
+    }
+}
+
 /* hover:hover so the surface doesn't stick after a tap on touch devices. */
 @media (hover: hover) {
     .post-title-link:hover .title,
@@ -2176,6 +2244,12 @@ footer .container {
     font-weight: 700;
     text-decoration: none;
     transition: background-color 0.2s ease;
+}
+
+@supports (corner-shape: squircle) {
+    .post-continue {
+        border-radius: 32px;
+    }
 }
 
 /* Hover fades the block to a lighter shade. */

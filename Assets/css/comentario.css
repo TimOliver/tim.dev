@@ -352,13 +352,9 @@
 }
 
 /* ---- Comment editor ("Add a comment") ----
-   Squircle corners for both editor shapes; the actual surfaces are the
-   collapsed capsule (:not(.comentario-editor-inserted), below) and the
-   expanded 30px box (.comentario-comment-editor, further down). */
-.comentario-root .comentario-add-comment-host,
-.comentario-root .comentario-comment-editor {
-    corner-shape: squircle;
-}
+   Two shapes: the collapsed capsule (:not(.comentario-editor-inserted), below;
+   plain round, as a squircle flattens a pill's ends) and the expanded squircle
+   box (.comentario-comment-editor, further down). */
 
 /* Collapsed editor: placeholder top-left - the default centres it in a
    130px-tall flex box. */
@@ -424,15 +420,24 @@
 }
 
 /* Expanded editor matches the collapsed placeholder - same secondary fill, no
-   border, same radius. */
+   border. */
 .comentario-root .comentario-comment-editor {
     background: var(--bg-secondary);
     border: none;
     border-radius: 30px;
+    corner-shape: squircle;
     /* Roomier horizontal inset than the shared 19px so content isn't tight to the
        edge; content (toolbar/textarea/footer) all reference this box, so the
        separator-flush alignment is preserved as everything shifts in together. */
     padding: 16px 25px;
+}
+
+/* Where corner-shape works, a squircle needs a larger radius than its round
+   fallback to look as rounded (see `article img` in site.css). */
+@supports (corner-shape: squircle) {
+    .comentario-root .comentario-comment-editor {
+        border-radius: 50px;
+    }
 }
 
 /* Inline reply editor (inserted as a card-children under the comment): extra top
@@ -904,6 +909,12 @@
     text-transform: uppercase;
 }
 
+@supports (corner-shape: squircle) {
+    .comentario-root .comentario-badge {
+        border-radius: 12px;
+    }
+}
+
 /* Hide the "Moderator" role chip - the owner doesn't need it flagged on their own
    comments. (Any other badge keeps the chip styling above.) */
 .comentario-root .comentario-badge-moderator {
@@ -1199,6 +1210,12 @@
     line-height: 1.0;
 }
 
+@supports (corner-shape: squircle) {
+    .comentario-root .comentario-dialog {
+        border-radius: 36px;
+    }
+}
+
 .comentario-root .comentario-dialog .comentario-dialog-body {
     padding: 20px;
     text-wrap: pretty;
@@ -1305,6 +1322,12 @@
     padding: 0 16px;
     font-size: inherit;
     width: 100%;
+}
+
+@supports (corner-shape: squircle) {
+    .comentario-root .comentario-dialog .comentario-input {
+        border-radius: 22px;
+    }
 }
 
 .comentario-root .comentario-dialog .comentario-input:focus {
@@ -1580,6 +1603,12 @@
     corner-shape: squircle;
 }
 
+@supports (corner-shape: squircle) {
+    .comentario-root .comentario-dialog .comentario-checkbox-container input[type=checkbox] {
+        border-radius: 10px;
+    }
+}
+
 .comentario-root .comentario-dialog .comentario-checkbox-container input[type=checkbox]:checked {
     background-color: var(--heading);
     border-color: var(--heading);
@@ -1737,6 +1766,12 @@
     corner-shape: squircle;
     box-shadow: none;
     transition: color 0.1s, background-color 0.1s;
+}
+
+@supports (corner-shape: squircle) {
+    .comentario-root .comentario-dialog .comentario-oauth-buttons .comentario-btn {
+        border-radius: 22px;
+    }
 }
 
 .comentario-root .comentario-dialog .comentario-oauth-buttons .comentario-btn:hover {

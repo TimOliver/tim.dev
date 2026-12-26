@@ -91,6 +91,12 @@
     corner-shape: squircle;
 }
 
+@supports (corner-shape: squircle) {
+    .info-licence-text {
+        border-radius: 32px;
+    }
+}
+
 .info-licence-text p {
     margin: 0;
 }

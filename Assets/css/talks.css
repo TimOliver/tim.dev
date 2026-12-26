@@ -29,6 +29,12 @@
     font-variant-numeric: tabular-nums;
 }
 
+@supports (corner-shape: squircle) {
+    .talks-duration {
+        border-radius: 12px;
+    }
+}
+
 /* ----- Featured hero (always pinned) -----
    Thumb capped at 700×400 (the largest thumbnail size); the thumb + text are a
    centered group, vertically centred so the layout stays balanced however the
@@ -180,6 +186,12 @@
     background: var(--bg-secondary);
     font-size: 0.78em;
     color: var(--text-secondary);
+}
+
+@supports (corner-shape: squircle) {
+    .talks-tag {
+        border-radius: 12px;
+    }
 }
 
 /* ----- Filtered-out cards + empty state (toggled by site.js; .talks-empty

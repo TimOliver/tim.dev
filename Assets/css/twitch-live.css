@@ -314,6 +314,24 @@
     text-decoration: none;
     transition: background 0.18s ease;
 }
+
+/* Where corner-shape works: the frame matches the heroes' 45px, and the canvas
+   takes the radius that keeps the 14px matte even around the corner (squircle
+   radii don't nest by subtracting the gap, as round ones do). */
+@supports (corner-shape: squircle) {
+    .twitch-live {
+        border-radius: 45px;
+    }
+
+    .twitch-live-media,
+    .twitch-live-stage {
+        border-radius: 20px;
+    }
+
+    .twitch-live .twitch-live-watch {
+        border-radius: 22px;
+    }
+}
 .twitch-live .twitch-live-watch:hover { background: #a970ff; }
 .twitch-live-watch svg { width: 20px; height: 20px; }
 

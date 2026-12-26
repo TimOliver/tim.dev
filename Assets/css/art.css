@@ -49,6 +49,12 @@
     color: #fff;
 }
 
+@supports (corner-shape: squircle) {
+    .art-duration {
+        border-radius: 12px;
+    }
+}
+
 .art-name {
     display: block;
     font-weight: 700;

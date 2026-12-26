@@ -1268,7 +1268,10 @@
             }
             if (state.crop > 0.001) {
                 const { top, right, bottom, left } = this.cropInsets;
-                const br = state.borderRadius > 0.1 ? state.borderRadius / Math.max(state.scale, 0.01) : 0;
+                // tim.dev: `round` ignores corner-shape, so while cropped, draw the
+                // round corner that looks like the image's squircle (1/1.84 the radius).
+                const squircle = window.CSS?.supports?.('corner-shape', 'squircle') ? 1.84 : 1;
+                const br = state.borderRadius > 0.1 ? state.borderRadius / squircle / Math.max(state.scale, 0.01) : 0;
                 img.style.clipPath = `inset(${state.crop * top}px ${state.crop * right}px ${state.crop * bottom}px ${state.crop * left}px round ${br}px)`;
             }
             else {

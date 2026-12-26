@@ -194,6 +194,12 @@ a.about-co .about-co-icon {
     object-fit: cover;
 }
 
+@supports (corner-shape: squircle) {
+    .about-portrait img {
+        border-radius: 45px;
+    }
+}
+
 /* Sections - heading + optional subtitle, separated by a hairline */
 
 .about-section {
@@ -472,6 +478,13 @@ a.about-co .about-co-icon {
     transition: opacity 0.2s ease;
     pointer-events: none;
 }
+
+@supports (corner-shape: squircle) {
+    .about-job h3 a::before,
+    .about-job-co a::before {
+        border-radius: 0.65em;    /* just under half the height, where it would flatten */
+    }
+}
 /* Beside a company icon the gap is only ~10px, so the hover surface's side
    reach drops to 0.2em (it would otherwise overlap the icon on the large
    Currently titles). */
@@ -577,6 +590,12 @@ a.about-co .about-co-icon {
     corner-shape: squircle;
     overflow: hidden;
     background: var(--bg);
+}
+
+@supports (corner-shape: squircle) {
+    .hobby-card {
+        border-radius: 50px;
+    }
 }
 
 .hobby-photo {

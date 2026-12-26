@@ -10,8 +10,8 @@ Files: Assets/js/lightbox3.umd.js, Assets/css/lightbox3.css
 Copyright (c) Lokesh Dhakar
 Licence: MIT (below)
 Modified: local patches in lightbox3.umd.js are marked "tim.dev" (data-crop
-regions for the open/close morph, and re-fitting the open image on resize
-and rotation).
+regions for the open/close morph, matching squircle corners while cropped,
+and re-fitting the open image on resize and rotation).
 
 
 Embla Carousel

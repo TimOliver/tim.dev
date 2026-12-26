@@ -297,11 +297,16 @@ CLAUDE.local.md                gitignored private ops notes (server, hostnames) 
 - **Design language**: SF Pro Text/Display everywhere, no monospace token. White `#fff` page in light
   mode, `#141414` in dark. Colours only via `var(--…)` tokens defined for both themes in `site.css`.
   Keep WCAG contrast (secondary text ≥ 4.5:1, tertiary ≈ 3:1) over strict iOS palette matching.
-- Every rounded element gets `corner-shape: squircle`; true circles need `corner-shape: round`.
+- Every rounded element gets `corner-shape: squircle`; true circles need `corner-shape: round`,
+  and pills (`999px`) stay plain round, since a squircle flattens their ends. Safari supports it
+  from 27.3. A squircle needs roughly twice the round radius to look as rounded (1.84x cuts off
+  the same amount), so pair each round fallback with a larger radius in
+  `@supports (corner-shape: squircle)` right after the rule. Keep it under half the element's
+  height or it flattens. Nested squircles don't nest by subtracting the gap: convert both to round
+  radii (divide by 1.84), subtract, convert back (a 40px popover with an 11px gap has 20px rows).
   Shapes that must match iOS (app icons) use two radii: `border-radius: 22%; corner-shape: round`
   (tuned by eye in Safari; an exported mask measured 23.3% but read over-rounded) and, in `@supports (corner-shape:
-  squircle)`, `32%` squircle (iOS's continuous corner spans ~1.5x its nominal 22.4%). Safari picks up
-  the squircle automatically once it ships `corner-shape`.
+  squircle)`, `39%` squircle, by eye.
 - Breakpoints: 720px (phone: hamburger, single column, 16px text), 720–1000px (tablet: 17px header
   but 18px content, 20px gutter), 1430px (About gallery bleed/fades switch off). Mobile breakpoint is 720.
 - Reading measure 740px; heroes 840px; body 18px; `--post-gap` is the one vertical rhythm on the
@@ -324,7 +329,9 @@ CLAUDE.local.md                gitignored private ops notes (server, hostnames) 
   of the full image its separately-cropped thumbnail shows (fractions), so the open/close morph
   lands on it instead of assuming a centred crop; and `handleResize`/`refitToViewport` re-fit the
   open image on resize or rotation (upstream lays it out once, on open; iOS can report the old
-  size during a rotation, hence a second re-fit after 300ms). Re-apply them if the file is ever
+  size during a rotation, hence a second re-fit after 300ms); and while a crop is animating it
+  divides the clip's radius by 1.84, because `clip-path`'s `round` ignores `corner-shape` and would
+  otherwise look far rounder than the squircle thumbnail. Re-apply them if the file is ever
   re-vendored.
   Upstream is https://github.com/lokesh/lightbox3 (vendored 1.1.0); an upstream PR for this is
   planned (Tim files it himself).
