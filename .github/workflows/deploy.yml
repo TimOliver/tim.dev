@@ -7,6 +7,11 @@
 # Secrets (Prod environment): BUNNY_STORAGE_ZONE, BUNNY_STORAGE_KEY, BUNNY_API_KEY.
 # Variables (Prod environment): BUNNY_STORAGE_HOST (e.g. syd.storage.bunnycdn.com),
 #            BUNNY_PULL_ZONE_ID. Repository variable: DEPLOY_ENABLED.
+#
+# Posts tagged `icomics` then become notices in the iComics app, once the Prod
+# environment has the variables CLOUDKIT_KEY_ID, CLOUDKIT_CONTAINER and
+# CLOUDKIT_ENVIRONMENT (development or production; each has its own key) and
+# the secret CLOUDKIT_PRIVATE_KEY. Without CLOUDKIT_KEY_ID the step is skipped.
 name: Deploy
 
 on:
@@ -91,3 +96,14 @@ jobs:
         run: |
           Scripts/site deploy $DRY_RUN | tee deploy.log
           { echo '```'; head -c 60000 deploy.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      # After the deploy, so the page a notice links to is already live.
+      - name: Announce iComics posts in the app
+        if: vars.CLOUDKIT_KEY_ID != ''
+        env:
+          CLOUDKIT_KEY_ID: ${{ vars.CLOUDKIT_KEY_ID }}
+          CLOUDKIT_PRIVATE_KEY: ${{ secrets.CLOUDKIT_PRIVATE_KEY }}
+          CLOUDKIT_CONTAINER: ${{ vars.CLOUDKIT_CONTAINER }}
+          CLOUDKIT_ENVIRONMENT: ${{ vars.CLOUDKIT_ENVIRONMENT }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
+        run: Scripts/site announce $DRY_RUN

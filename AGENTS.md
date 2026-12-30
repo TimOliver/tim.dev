@@ -16,6 +16,7 @@ Scripts/site --help                        # every tool: posters, media, minify,
 node --test Scripts/tests/frontend_navigation_test.cjs
 swift test --disable-automatic-resolution  # the generator's tests and the tools' (Tests/Tools/)
 Scripts/site deploy --dry-run              # what a deploy would upload/purge/delete (needs Bunny env vars)
+Scripts/site announce --dry-run            # which iComics posts would show as notices in the app
 ```
 
 Needs macOS with Xcode/Swift; nothing else (Node only for the front-end test). Swift
@@ -59,6 +60,19 @@ Bunny caching: `/css/*.<hash>.css` and `/js/*.<hash>.js` immutable (a year); HTM
 cached for hours at the edge, since each deploy purges what changed. Bunny serves `404.html` for
 missing routes.
 
+**iComics notices** (`Tools/SiteTools/AppNotices.swift`, the step after the deploy): a post tagged
+`icomics` shows in the iComics app (1.9 on) as a notice at the top of the library, ahead of the ads,
+for a week from its `date:`; each device drops it 3 hours after first showing it. Title, `subtitle:`,
+link and a square crop of `image:` come from the post. `site announce` writes them as `PromoEvent`
+records in the app's public CloudKit database, one per post, named `blog-<date>-<slug>`. Editing a
+post updates its notice; removing the tag, unpublishing or the week ending deletes the record on
+the next deploy. Records without the `blog-` prefix (made by hand) are never touched, but hand
+edits to a `blog-` record are overwritten. A post backdated by a week or more never shows. The step is
+skipped until `CLOUDKIT_KEY_ID` is set in the `Prod` environment. Each CloudKit environment
+(Development, Production) has its own server-to-server key, and the user the key acts as needs a
+custom security role with Create, Read and Write on `PromoEvent`, or writes fail with
+`ACCESS_DENIED`. Never grant Create to `_icloud`: anyone could then post a notice.
+
 ## Layout
 
 ```
@@ -82,7 +96,7 @@ Includes/                      hand-written HTML (about-page, contact-page, head
 Includes/_posts|_apps|…/       GENERATED per build, gitignored — never edit or commit
 Assets/                        copied verbatim into Build/ (css, js, img)
 Tools/SiteTools/               the `site` tools: MediaPipeline, MetadataStripper, YouTubePosters, AssetMinifier,
-                               SiteChecker, Deploy, DevServer, AppHeroes; Bitmap/Encoders/ImageFiles for images
+                               SiteChecker, Deploy, AppNotices, DevServer, AppHeroes; Bitmap/Encoders/ImageFiles for images
 Tools/site/                    the `site` command line (swift-argument-parser)
 Scripts/                       setup, clean, build, site (runs Tools/), hooks, tests (the Node front-end test)
 Tests/                         swift test: one file per subject (ArticleContent, ArticleImages, SiteURL…);

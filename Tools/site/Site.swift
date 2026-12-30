@@ -28,7 +28,7 @@ enum Entry {
 struct Site: ParsableCommand {
     static let configuration = CommandConfiguration(
         abstract: "Build, check, preview and deploy tim.dev.",
-        subcommands: [Posters.self, Media.self, Minify.self, Check.self, Serve.self, Deploy.self, Strip.self, Heroes.self])
+        subcommands: [Posters.self, Media.self, Minify.self, Check.self, Serve.self, Deploy.self, Announce.self, Strip.self, Heroes.self])
 }
 
 /// Runs a tool body, turning a ToolError into its message and exit status 1.
@@ -88,6 +88,20 @@ struct Deploy: ParsableCommand {
         try runTool {
             try DeployCommand.run(build: URL(fileURLWithPath: build), against: against.map { URL(fileURLWithPath: $0) },
                                   dryRun: dryRun, force: force)
+            return 0
+        }
+    }
+}
+
+struct Announce: ParsableCommand {
+    static let configuration = CommandConfiguration(
+        abstract: "Show this week's iComics posts as notices in the app, and take old ones down.",
+        discussion: AppNoticesCommand.help)
+    @Flag(help: "Print the plan, change nothing.") var dryRun = false
+    func run() throws {
+        try runTool {
+            try AppNoticesCommand.run(content: Repo.root.appendingPathComponent("Content/posts"),
+                                      assets: Repo.root.appendingPathComponent("Assets"), dryRun: dryRun)
             return 0
         }
     }
