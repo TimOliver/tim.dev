@@ -564,7 +564,14 @@
     color: var(--text);
     opacity: 1;
     border-radius: 8px;
+    corner-shape: squircle;
     transition: background-color 0.12s ease;
+}
+
+@supports (corner-shape: squircle) {
+    .comentario-root .comentario-comment-editor .comentario-btn-tool:not([title="Editor help"]) {
+        border-radius: 14px;
+    }
 }
 
 /* Hover: a tertiary-fill rounded rectangle behind the icon to signal it's
@@ -781,7 +788,14 @@
    re-triggerable. Single, uniform background. ------------------------------- */
 .comentario-root .comentario-card:has(.comentario-card-self.comentario-bg-highlight) {
     border-radius: 22px;
+    corner-shape: squircle;
     animation: comentario-bg-highlight-animation 5s ease forwards 1;
+}
+
+@supports (corner-shape: squircle) {
+    .comentario-root .comentario-card:has(.comentario-card-self.comentario-bg-highlight) {
+        border-radius: 40px;
+    }
 }
 
 .comentario-root .comentario-card-self.comentario-bg-highlight {
@@ -1046,6 +1060,14 @@
    --------------------------------------------------------------------------- */
 .comentario-root .comentario-message-box {
     border-radius: 22px;
+    corner-shape: squircle;
+}
+
+@supports (corner-shape: squircle) {
+    /* Under half the height of a one-line box, or the ends flatten. */
+    .comentario-root .comentario-message-box {
+        border-radius: 30px;
+    }
 }
 
 .comentario-root .comentario-message-box.comentario-error {
@@ -1135,16 +1157,30 @@
     margin-top: 0.7em;
     padding: 0.85em 1em;
     border-radius: 14px;
+    corner-shape: squircle;
     background: var(--bg);
     color: var(--err-muted);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     overflow-x: auto;
 }
 
+@supports (corner-shape: squircle) {
+    .comentario-root .comentario-message-box.comentario-error code {
+        border-radius: 26px;
+    }
+}
+
 /* Font-size on the inner pre (not code) so code keeps the box em - its margin-left
    indent above then matches the icon width instead of shrinking with the text. */
 .comentario-root .comentario-message-box.comentario-error code pre {
     margin: 0;
+    /* The code around it is the box: undo the blog's own code block styling,
+       which also shifts the text sideways out of view. */
+    width: auto;
+    transform: none;
+    padding: 0;
+    border-radius: 0;
+    background: none;
     font-size: 0.8em;
     line-height: 1.55;
 }
@@ -1358,9 +1394,16 @@
     height: 44px;
     padding: 12px;
     border-radius: 12px;
+    corner-shape: squircle;
     background: var(--heading);
     color: var(--bg);
     border-color: var(--heading);
+}
+
+@supports (corner-shape: squircle) {
+    .comentario-root .comentario-dialog .comentario-btn-primary {
+        border-radius: 22px;
+    }
 }
 
 /* The sign-up "Sign up" submit sits in its own centred row, so drop the base
@@ -1485,10 +1528,17 @@
     margin: 0;
     padding: 12px;
     border-radius: 12px;
+    corner-shape: squircle;
     font-size: 0; /* hide the "Sign up here" label; the ::after supplies the new one */
     background: var(--bg-tertiary);
     color: var(--text);
     border-color: transparent;
+}
+
+@supports (corner-shape: squircle) {
+    .comentario-root .comentario-dialog .comentario-dialog-centered:has(.comentario-btn-secondary) .comentario-btn-secondary {
+        border-radius: 22px;
+    }
 }
 
 .comentario-root .comentario-dialog .comentario-dialog-centered:has(.comentario-btn-secondary) .comentario-btn-secondary::after {

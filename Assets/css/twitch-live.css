@@ -255,7 +255,14 @@
     color: #fff;
     background: #e0163a;
     border-radius: 5px;
+    corner-shape: squircle;
     border: 2px solid #0b0b0f;        /* cutout ring matching the frame */
+}
+
+@supports (corner-shape: squircle) {
+    .twitch-live-avatar-badge {
+        border-radius: 8px;
+    }
 }
 .twitch-live-meta {
     flex: 1 1 auto;
